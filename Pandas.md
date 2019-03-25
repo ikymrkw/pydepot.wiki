@@ -5,7 +5,14 @@ http://pandas.pydata.org/pandas-docs/stable/
 
 ```DataFrame``` は 2次元データで、2つの軸にそれぞれインデックス（数値やラベル）が付いている。
 
-## DataFrameの生成
+## 使い方
+```import pandas as pd``` とインポートするのが慣例。
+
+```python
+import pandas as pd
+```
+
+### DataFrameの生成
 ```python
 # 2次元リストの場合、行ラベルと列ラベルが自動で振られた行列になる
 arr = [ [1,2,3,4], [5,6,7,8], [9,10,11,12] ]

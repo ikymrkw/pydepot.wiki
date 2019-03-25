@@ -1,18 +1,10 @@
 http://pandas.pydata.org/pandas-docs/stable/
 
-基本的なデータ型
+## 基本的なデータ型
 Series は 1次元データで、1つの軸にインデックス（数値やラベル）が付いている。
 DataFrame は 2次元データで、2つの軸にそれぞれインデックス（数値やラベル）が付いている。
 
-# 2次元リストの場合、行ラベルと列ラベルが自動で振られた行列になる
-arr = [ [1,2,3,4], [5,6,7,8], [9,10,11,12] ]
-df = pd.DataFrame(arr)
-    df.shape  # = (3, 4)
-    df.index   # = RangeIndex(start=0, stop=3, step=1)
-    df.columns # = RangeIndex(start=0, stop=4, step=1)
-    # 列0,1,2,3、行0,1,2 の 3x4行列
-
-DataFrameの生成
+## DataFrameの生成
 ```python
 # 2次元リストの場合、行ラベルと列ラベルが自動で振られた行列になる
 arr = [ [1,2,3,4], [5,6,7,8], [9,10,11,12] ]
@@ -33,7 +25,9 @@ df.columns # = Index(['age', 'name'], dtype='object')
 pd.read_json(JSONSTRING)
 pd.read_json(FILENAME)
 pd.read_json(FILENAME, lines=True)  # 1行が1JSONのテキスト
+'''
 
+'''python
 # 外形確認
 df.shape     # => (rows, cols)
 df.index     # 行ラベルのリストまたはRangeIndex

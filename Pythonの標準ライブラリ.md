@@ -303,30 +303,6 @@ robinに入っていたETでは未対応だった。この場合、"{namespaceur
  data = json.loads(jsontext)
 ```
 
-# カウンターとヒストグラム
-```python
- class Counter(dict):
-     def __missing__(self, key):
-         return 0
-     def add(self, key):
-         """Add count for the key. If key is None, it is ignored."""
-         if key!=None: self[key] += 1
-     def histogram(self, desc=False):
-         """Returns a new list of (v, k)-tuples sorted by v (then k)."""
-         result = map(None, self.values(), self.keys())
-         result.sort(None, None, desc)
-         return result
- 
- c = Counter()
- c.add('Jan')
- c['Feb'] += 1
- for k in c: print (k, c[k])
- for (v, k) in c.histogram():
-     print "%3d: %s" % (v, k)
-```
-
-もっとまじめにやりたければ pandas （[https://qiita.com/ysdyt/items/9ccca82fc5b504e7913a 参考]）を使うとよい。
-
 # メッセージダイジェスト (hashlib)
 ```python
  import hashlib

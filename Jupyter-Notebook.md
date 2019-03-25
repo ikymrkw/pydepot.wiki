@@ -1,4 +1,4 @@
-## Notebook の起動ディレクトリを変更するには
+## Notebook の起動ディレクトリを変更する
 起動時のディレクトリを変更するには、まず
     jupyter notebook --generate-config
 すると、$HOME/.jupyter/jupyter_notebook_config.py が生成されるので、エディタなどで編集し

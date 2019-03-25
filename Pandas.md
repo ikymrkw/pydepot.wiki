@@ -1,8 +1,9 @@
 http://pandas.pydata.org/pandas-docs/stable/
 
 ## 基本的なデータ型
-Series は 1次元データで、1つの軸にインデックス（数値やラベル）が付いている。
-DataFrame は 2次元データで、2つの軸にそれぞれインデックス（数値やラベル）が付いている。
+```Series``` は 1次元データで、1つの軸にインデックス（数値やラベル）が付いている。
+
+```DataFrame``` は 2次元データで、2つの軸にそれぞれインデックス（数値やラベル）が付いている。
 
 ## DataFrameの生成
 ```python
@@ -25,9 +26,10 @@ df.columns # = Index(['age', 'name'], dtype='object')
 pd.read_json(JSONSTRING)
 pd.read_json(FILENAME)
 pd.read_json(FILENAME, lines=True)  # 1行が1JSONのテキスト
-'''
+```
 
-'''python
+### 基本操作
+```python
 # 外形確認
 df.shape     # => (rows, cols)
 df.index     # 行ラベルのリストまたはRangeIndex
@@ -52,19 +54,19 @@ protos = [ df4.loc[sess_id, 'protocol'] for s in df3['session'] ]
 df3['protocol'] = protos  # df3にprotocol列を追加（または更新）
 ```
 
-参照
-df[slice] や df.loc[slice], df.loc[slice, slice] が使える。
-これらはどちらもラベルで参照し、結果が1次元ならSeriesを、2次元ならDataFrameを返す。
-（df.loc[slice, slice] で値が1個になったらその値そのものを返す。）
+### 参照
+``df[slice]`` や ``df.loc[slice]``, ``df.loc[slice, slice]`` が使える。
+これらはラベルで参照し、結果が1次元なら```Series```を、2次元なら```DataFrame```を返す。
+（```df.loc[slice, slice]``` で値が1個になったらその値そのものを返す。）
 
-df[slice] は列ラベルを slice で参照し、インデックスと指定された列のみから成るデータを返す。
-列ラベルが数値や時刻の場合は、df[1], df[1:3] などが使える。
-列ラベルが文字列の場合は、df['name'] など。
-df[:] はどちらの場合も使える。
+```df[slice]``` は列ラベルを slice で参照し、インデックスと指定された列のみから成るデータを返す。
+列ラベルが数値や時刻の場合は、```df[1]```, ```df[1:3]``` などが使える。
+列ラベルが文字列の場合は、```df['name']``` など。
+```df[:]``` はどちらの場合も使える。
 
-df[expr] は条件式を書ける。
-df[df.name == 'John'] とか df[df.age > 10] とか。
-これは該当行のみ（列はすべて）から成るDataFrameを返す。
+```df[expr]``` は条件式を書ける。
+```df[df.name == 'John']``` とか ```df[df.age > 10]``` とか。
+これは該当行のみ（列はすべて）から成る```DataFrame```を返す。
 
-df.loc[slice] は行ラベルを slice で参照し、データを返す。
-df.loc[label, label] は行、列の順で参照し、該当するデータを返す。
+```df.loc[slice]``` は行ラベルを slice で参照し、データを返す。
+```df.loc[label, label]``` は行、列の順で参照し、該当するデータを返す。

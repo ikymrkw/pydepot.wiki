@@ -1,0 +1,66 @@
+http://pandas.pydata.org/pandas-docs/stable/
+
+基本的なデータ型
+Series は 1次元データで、1つの軸にインデックス（数値やラベル）が付いている。
+DataFrame は 2次元データで、2つの軸にそれぞれインデックス（数値やラベル）が付いている。
+
+DataFrameの生成
+    # 2次元リストの場合、行ラベルと列ラベルが自動で振られた行列になる
+    arr = [ [1,2,3,4], [5,6,7,8], [9,10,11,12] ]
+    df = pd.DataFrame(arr)
+    df.shape  # = (3, 4)
+    df.index   # = RangeIndex(start=0, stop=3, step=1)
+    df.columns # = RangeIndex(start=0, stop=4, step=1)
+    # 列0,1,2,3、行0,1,2 の 3x4行列
+    
+    # 辞書のリストの場合、行ラベルは数値が自動で振られ、列ラベルは辞書のキーになる
+    D = [ { 'name': 'John', 'age': 12 }, { 'name': 'Mary', 'age': 9 } ]
+    df = pd.DataFrame(D)
+    df.shape  # = (2, 2)
+    df.index   # = RangeIndex(start=0, stop=2, step=1)
+    df.columns # = Index(['age', 'name'], dtype='object')
+
+    # JSONからデータフレームへ変換
+    pd.read_json(JSONSTRING)
+    pd.read_json(FILENAME)
+    pd.read_json(FILENAME, lines=True)  # 1行が1JSONのテキスト
+    
+    # 外形確認
+    df.shape     # => (rows, cols)
+    df.index     # 行ラベルのリストまたはRangeIndex
+    df.columns   # 列ラベルのリストまたはRangeIndex
+    df.head()
+    
+    # 入っている値のリスト
+    df['eventid'].unique()  # => array
+    
+    # 検索
+    df2 = df.query('eventid="cowrie.login.success" or eventid="cowrie.login.failed"')
+    
+    # NaNしかない列を削除（非破壊的）
+    df3 = df2.dropna(how='all', axis=1)
+    # axis=0なら列を消す
+    # how='any' ならひとつでも NaN の列を消す
+    
+    df4 = df.set_index('session')  # => DataFrame
+    # index を 'session' にした DataFrame を返す
+    
+    protos = [ df4.loc[sess_id, 'protocol'] for s in df3['session'] ]
+    df3['protocol'] = protos  # df3にprotocol列を追加（または更新）
+
+参照
+df[slice] や df.loc[slice], df.loc[slice, slice] が使える。
+これらはどちらもラベルで参照し、結果が1次元ならSeriesを、2次元ならDataFrameを返す。
+（df.loc[slice, slice] で値が1個になったらその値そのものを返す。）
+
+df[slice] は列ラベルを slice で参照し、インデックスと指定された列のみから成るデータを返す。
+列ラベルが数値や時刻の場合は、df[1], df[1:3] などが使える。
+列ラベルが文字列の場合は、df['name'] など。
+df[:] はどちらの場合も使える。
+
+df[expr] は条件式を書ける。
+df[df.name == 'John'] とか df[df.age > 10] とか。
+これは該当行のみ（列はすべて）から成るDataFrameを返す。
+
+df.loc[slice] は行ラベルを slice で参照し、データを返す。
+df.loc[label, label] は行、列の順で参照し、該当するデータを返す。

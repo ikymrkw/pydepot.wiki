@@ -5,6 +5,8 @@ http://pandas.pydata.org/pandas-docs/stable/
 
 ```DataFrame``` は 2次元データで、2つの軸にそれぞれインデックス（数値やラベル）が付いている。
 
+詳しくは[こちら](https://github.com/ikymrkw/pydepot/blob/master/pandas.ipynb)。
+
 ## 使い方
 ```import pandas as pd``` とインポートするのが慣例。
 

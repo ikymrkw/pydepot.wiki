@@ -6,11 +6,9 @@
 - [[スクリプトレット]]
 - [[トラブルシューティング]]
 
-## NumPy
+## データ処理
 - [[NumPy]]
-
-## Pandas
 - [[Pandas]]
 
-## Jupyter Notebook
+## 開発環境
 - [[Jupyter Notebook]]

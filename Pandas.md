@@ -62,7 +62,7 @@ df4 = df.set_index('session')  # => DataFrame
 protos = [ df4.loc[sess_id, 'protocol'] for s in df3['session'] ]
 df3['protocol'] = protos  # df3にprotocol列を追加（または更新）
 
-# DataFrameの結合（列方向の結合）
+# DataFrameの結合（行方向の結合）
 df1 = pd.DataFrame(...)
 df2 = pd.DataFrame(...)
 df = pd.concat([df1, df2])

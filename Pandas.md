@@ -61,6 +61,13 @@ df4 = df.set_index('session')  # => DataFrame
 
 protos = [ df4.loc[sess_id, 'protocol'] for s in df3['session'] ]
 df3['protocol'] = protos  # df3にprotocol列を追加（または更新）
+
+# DataFrameの結合（列方向の結合）
+df1 = pd.DataFrame(...)
+df2 = pd.DataFrame(...)
+df = pd.concat([df1, df2])
+df = pd.concat([df1, df2], sort=True)  # Pandasの後方互換性のため、付けないと警告が出る
+df = pd.concat([df1, df2], ignore_index=True)  # indexが重複している場合、無視して付け直す
 ```
 
 ### 参照

@@ -6,5 +6,11 @@
 - [[スクリプトレット]]
 - [[トラブルシューティング]]
 
+## NumPy
+- [[NumPy]]
+
 ## Pandas
 - [[Pandas]]
+
+## Jupyter Notebook
+- [[Jupyter Notebook]]

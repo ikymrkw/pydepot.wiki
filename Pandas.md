@@ -86,3 +86,10 @@ df = pd.concat([df1, df2], ignore_index=True)  # indexが重複している場�
 
 ```df.loc[slice]``` は行ラベルを slice で参照し、データを返す。
 ```df.loc[label, label]``` は行、列の順で参照し、該当するデータを返す。
+
+### 登場数を数え上げる
+Series.value_counts() で数えることができる。デフォルトでは多い順にソートされる。
+```python
+vcounts = df['username'].value_counts()
+```
+value_counts() の戻り値は登場数の Series で、元の値が index になっている。

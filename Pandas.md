@@ -101,3 +101,13 @@ Series.value_counts() で数えることができる。デフォルトでは多�
 vcounts = df['username'].value_counts()
 ```
 value_counts() の戻り値は登場数の Series で、元の値が index になっている。
+
+### ソート
+```python
+dfs = df.sort_values()
+dfs = df.sort_values(ascending=True)  # 昇順/降順を指定
+dfs = df.sort_values('name')
+dfs = df.sort_values(['name', 'age'])
+dfs = df.sort_values(['name', 'age'], ascending=[True, False])
+dfs = dfs.reset_index(drop=True)  # インデックスを振り直し、元のインデックスは捨てる
+```

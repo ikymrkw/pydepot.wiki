@@ -62,6 +62,14 @@ df4 = df.set_index('session')  # => DataFrame
 protos = [ df4.loc[sess_id, 'protocol'] for s in df3['session'] ]
 df3['protocol'] = protos  # df3にprotocol列を追加（または更新）
 
+# 行の追加
+# インデックスがわかっている場合（インデックス 15 で、15の行がない場合）
+df.loc[15] = 0  # すべての列が 0 の行
+df.loc[15] = [0, 1, 2]
+# インデックスを自動採番で付けたいときは次のようにする
+s = pd.Series( [0, 1, 2], index=df.columns )
+df = df.append( s, ignore_index=True )  # append は新しい DataFrame を返すだけなことに注意
+
 # DataFrameの結合（行方向の結合）
 df1 = pd.DataFrame(...)
 df2 = pd.DataFrame(...)

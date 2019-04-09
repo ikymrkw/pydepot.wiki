@@ -1,3 +1,5 @@
+- Jupyter Documentation: https://jupyter.readthedocs.io/en/latest/
+
 ## Python
 ### matplotlib
 ``%matplotlib inline`` と書くと、プロット画像が画面に表示される。

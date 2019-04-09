@@ -13,9 +13,20 @@ b = np.asarray(L, dtype=np.int32)
 このように、Pythonのリストなどから nd.array を作るときは、 np.array でも np.asarray でも同じ。
 a や b は L とは切り離されているので、 a や b の要素として別の値を代入しても L の要素は変わらない。
 
+```python
+a2d = np.array([[1,2,3], [4,5,6], [7,8,9])  # 2次元配列
+```
+
 np.array と np.asarray の違いは、引数が ndarray の場合に現れる。
 - np.array は新たな配列を作るので、元の配列とは切り離される。
 - np.asarray は引数が ndarray （かつ型も合う）なら引数そのものを返すので、実態として同じ配列を指す。
+```python
+a = np.array([1,2,3])
+b, c = np.array(a), np.asarray(a)
+print(a, b, c)  # => '[1 2 3] [1 2 3] [1 2 3]'
+b[0], c[1] = 8, 9
+print(a, b, c)  # => '[1 9 3] [8 2 3] [1 9 3]'
+```
 
 0 や 1 のみ、連続値、乱数など特殊な配列を生成することもできる。
 ```python

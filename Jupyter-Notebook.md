@@ -1,4 +1,21 @@
-## Notebook の起動ディレクトリを変更する
+## Python
+### matplotlib
+``%matplotlib inline`` と書くと、プロット画像が画面に表示される。
+
+``plt.show()`` を実行した時点で出力されるが、実行しなくてもセルの最後では自動的に出力される。
+
+### 実行時間を測る
+``%time <code>`` とすると、codeの実行にかかった時間が表示される。
+
+セルの先頭に ``%%time`` と書くと、そのセル全体の実行時間が計測され、表示される。
+
+### 割り当てられている変数を表示する
+``%who`` で変数のリストを表示する。
+
+``%whos`` とすると、変数の型や値も表示する。
+
+## 設定、外部
+### Notebook の起動ディレクトリを変更する
 起動時のディレクトリを変更するには、まず
     jupyter notebook --generate-config
 すると、$HOME/.jupyter/jupyter_notebook_config.py が生成されるので、エディタなどで編集し
@@ -10,10 +27,7 @@
 Windows に Anaconda でインストールした場合、 スタートメニューなどのショートカットは引数に $USERPROFILE (?) が
 付けてある。するとこのディレクトリで開いてしまうので、引数を消すなどの対応が必要。
 
-## 実行時間を測る
-セルの先頭に ``%time`` や ``%%time`` と書くと時間が計測され、表示される。
-
-## Jupyter プロセスを立ち上げずに Notebook (.ipynbファイル) を閲覧する
+### Jupyter プロセスを立ち上げずに Notebook (.ipynbファイル) を閲覧する
 - Visual Studio Code に VS Code Jupyter Notebook Previewer 拡張機能をインストールする
 - NBViewer でブラウザで見る https://github.com/kokes/nbviewer.js
 - GitHub にアップロードして見る

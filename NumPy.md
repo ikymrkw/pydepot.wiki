@@ -17,19 +17,22 @@ np.array と np.asarray の違いは、引数が ndarray の場合に現れる�
 - np.array は新たな配列を作るので、元の配列とは切り離される。
 - np.asarray は引数が ndarray （かつ型も合う）なら引数そのものを返すので、実態として同じ配列を指す。
 
-0 や 1 のみ、連続値など成る特殊な配列を生成することもできる。
+0 や 1 のみ、連続値、乱数など特殊な配列を生成することもできる。
 ```python
+# 0や1のみ
 np.zeros(dim)
 np.zeros( (dim1, dim2) )
 np.ones(dim)
 np.ones( (dim1, dim2) )
+
+# 連続値
 np.arange(stop)           # range() とほぼ同じ
 np.linspace(start, stop)  # [start, stop] を 50区間に均等分割する 51個の点を返す
-```
-### 乱数配列の生成
-```python
-np.random.rand()  # 0～1の値を返す
+
+# 乱数
+np.random.rand()     # 0～1の値を返す。違う範囲の値へはブロードキャストする： rand(10) * 3 + 1 で 1.0～4.0 の 10 次元の配列
 np.random.rand(100)  # 0～1の値100個の配列を返す
+# 補足：randn はガウス分布
 ```
 
 ## 配列の結合

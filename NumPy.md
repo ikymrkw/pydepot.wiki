@@ -1,13 +1,38 @@
 ``import numpy as np`` とするのが通例。
 
-## 配列の生成
-```python
-np.array(iterable)
-np.zeros(num)
-np.zeros( (num1, num2) )
-np.ones(num)
-np.ones( (num1, num2) )
+NumPy は np.ndarray という型（クラス）で多次元配列（ベクトル、行列、テンソル）を扱う。
+Python の sequence 型（リストなど）との主な違いは、要素の型が一様であることと、配列への演算がすべての要素に対して行われること（ブロードキャスト）。
 
+## 配列の生成
+基本は、np.array または np.asarray で配列を生成する。
+```python
+L = [1, 2, 3]
+a = np.array(L)
+b = np.asarray(L, dtype=np.int32)
+```
+このように、Pythonのリストなどから nd.array を作るときは、 np.array でも np.asarray でも同じ。
+a や b は L とは切り離されているので、 a や b の要素として別の値を代入しても L の要素は変わらない。
+
+np.array と np.asarray の違いは、引数が ndarray の場合に現れる。
+- np.array は新たな配列を作るので、元の配列とは切り離される。
+- np.asarray は引数が ndarray （かつ型も合う）なら引数そのものを返すので、実態として同じ配列を指す。
+
+0 や 1 のみ、連続値など成る特殊な配列を生成することもできる。
+```python
+np.zeros(dim)
+np.zeros( (dim1, dim2) )
+np.ones(dim)
+np.ones( (dim1, dim2) )
+np.arange(stop)           # range() とほぼ同じ
+np.linspace(start, stop)  # [start, stop] を 50区間に均等分割する 51個の点を返す
+```
+### 乱数配列の生成
+```python
+np.random.rand()  # 0～1の値を返す
+np.random.rand(100)  # 0～1の値100個の配列を返す
+```
+
+## 配列の結合
 ```python
 # np.r_[...] は要素を結合する。配列を指定してもよいし、要素をそのまま指定してもよい。混じっていてもよい。
 np.r_[ np.array([1,2,3]), np.array([7,8,9]) ]  # => array([1,2,3,7,8,9]) 
@@ -17,14 +42,6 @@ np.c_[ np.array([1,2,3]), np.array([7,8,9]) ]  # => array([[1,7], [2,8], [3,9]])
 ```
 
 本当は np.r_['0,0,-1', ...] のように第1引数に文字列で結合規則を書くことができ、np.c_[...] は np.r_['-1,2,0'] と同じ意味になる。
-
-np.linspace(start, stop)
-
-## 乱数配列の生成
-```python
-np.random.rand()  # 0～1の値を返す
-np.random.rand(100)  # 0～1の値100個の配列を返す
-```
 
 ## ヒストグラムと数え上げ
 ```python

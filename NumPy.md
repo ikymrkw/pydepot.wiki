@@ -35,11 +35,17 @@ print(a, b, c)  # => '[1 9 3] [8 2 3] [1 9 3]'
 
 0 や 1 のみ、連続値、乱数など特殊な配列を生成することもできる。
 ```python
-# 0や1のみ
+# 0、1、特定の値のみ
 np.zeros(dim)
 np.zeros( (dim1, dim2) )
 np.ones(dim)
 np.ones( (dim1, dim2) )
+np.full(dim, value)
+np.ones( (dim1, dim2), value )
+# 既存の配列と同じ形(shape)で作ることもできる
+np.zeros_like(arr)
+np.ones_like(arr)
+np.full_like(arr, value)
 
 # 連続値
 np.arange(stop)           # range() とほぼ同じ

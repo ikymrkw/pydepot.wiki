@@ -8,7 +8,7 @@ Python の sequence 型（リストなど）との主な違いは、要素の型
 ```python
 L = [1, 2, 3]
 a = np.array(L)
-b = np.asarray(L, dtype=np.int32)
+b = np.asarray(L, dtype=np.int32)  # データ型を指定
 ```
 このように、Pythonのリストなどから nd.array を作るときは、 np.array でも np.asarray でも同じ。
 a や b は L とは切り離されているので、 a や b の要素として別の値を代入しても L の要素は変わらない。
@@ -48,13 +48,15 @@ rand(10) * 3 + 1     # 1.0～4.0 の 10 次元の配列
 # 補足：randn はガウス分布
 ```
 
-## 配列の基本情報とreshape
+## 配列の情報と型・形の変換
 ```python
 a = np.array([[1,2,3], [4,5,6]])  # 2行3列の行列（2次元配列）
 a.ndim   # = 2; 次元数（テンソルの階数）
 a.shape  # = (2, 3); 各次元のサイズ（テンソルの各階の次元数）
 a.size   # = 6; 要素の総数
 a.dtype  # = dtype('int32'); データ型
+
+a.astype(np.float64)  # データ型を変換した配列を返す
 
 a.reshape((6,))  # 新たに1次元に再構成した配列を返す
 a.reshape((3,2)) # 新たに3行2列に再構成した配列を返す

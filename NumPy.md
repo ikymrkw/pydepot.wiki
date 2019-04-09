@@ -142,9 +142,9 @@ np.unique(arr, return_counts=True)
 ```
 ## 条件を満たす要素のみから成る配列を作る
 ```python
-arr2[ np.where(arr1 > 0) ]
+arr2[ np.where(arr1 > 3) ]
 ```
-- ``arr1>0`` は、arr1 の各要素について > 0 かどうかによって True または False が入った配列を返す。
+- ``arr1>0`` は、arr1 の各要素について > 3 かどうかによって True または False が入った配列を返す。
 - ``np.where(conditions)`` は、conditions が True な要素の添え字のみから成る（短い）配列を返す。
 - ``arr2[indexes]`` は、indexesの各要素を添え字とみなして、その添え字に対応するarr2の要素のみから成る配列を返す。
 

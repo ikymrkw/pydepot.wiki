@@ -48,6 +48,10 @@ df.tail()
 df.describe()  # 各列の平均などの統計値
 df.corr()      # 列間の相関
 
+# 列間の関係を散布図で表示
+from pandas.plotting import scatter_matrix
+_ = scatter_matrix(df, figsize=(15, 15))
+
 # 入っている値のリスト
 df['eventid'].unique()  # => array
  

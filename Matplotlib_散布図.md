@@ -25,15 +25,14 @@ plt.show()
 # 軸ラベルを書くには工夫が必要
 %matplotlib inline
 
-fig = plt.figure()
-ax = fig.add_subplot(1,1,1)
+fig, ax = plt.subplots()
 xlabel = 'sepal length (cm)'
 ylabel = 'sepal width (cm)'
 ax.scatter(df[xlabel], df[ylabel], c=df.Species)
 ax.set_xlabel(xlabel)
 ax.set_ylabel(ylabel)
 
-fig = plt.figure()
+fig, ax = plt.subplots()
 ax = fig.add_subplot(1,1,1)
 xlabel = 'petal length (cm)'
 ylabel = 'petal width (cm)'

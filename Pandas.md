@@ -44,6 +44,9 @@ df.shape     # => (rows, cols)
 df.index     # 行ラベルのリストまたはRangeIndex
 df.columns   # 列ラベルのリストまたはRangeIndex
 df.head()
+df.tail()
+df.describe()  # 各列の平均などの統計値
+df.corr()      # 列間の相関
 
 # 入っている値のリスト
 df['eventid'].unique()  # => array

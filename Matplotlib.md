@@ -1,2 +1,2 @@
 - [[グラフ|Matplotlib_グラフ]]
-- [散布図|Matplotlib_散布図]
+- [[散布図|Matplotlib_散布図]]

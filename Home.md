@@ -9,6 +9,7 @@
 ## データ処理
 - [[NumPy]]
 - [[Pandas]]
+- [[Matplotlib]]
 
 ## 開発環境
 - [[Jupyter Notebook]]

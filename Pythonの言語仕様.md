@@ -49,7 +49,7 @@ Python には static 変数は存在しない。グローバル変数やクラ�
 LGBルール：Pythonインタプリタはある名前が指すものを探すとき、まず関数ローカルのものを探し、なければモジュールグローバルのものを探し、最後に組み込みのものを探す。
 
 ただし、関数内にある変数への代入が存在すると、コンパイラはその変数をローカル変数と見なす。そのため、代入より前に参照があると、ローカル変数への参照と見なされ、代入されていないので UnboundLocalError が発生する。対策として、関数の冒頭で global x と書いて、変数 x をグローバルと宣言する。参考：
-http://docs.python.jp/2/faq/programming.html#why-am-i-getting-an-unboundlocalerror-when-the-variable-has-a-value
+https://docs.python.org/3/faq/programming.html#why-am-i-getting-an-unboundlocalerror-when-the-variable-has-a-value
 
 ## 制御文
 ```python
@@ -272,7 +272,7 @@ format(123, 'b') # = '1111011' ("%b"は使えないので注意)
 文字列は不変。文字列は文字のタプルなので、タプルの機能（スライシングなど）も使える。
 
 ビルトイン文字列型のメソッド
-http://www.python.jp/doc/release/library/stdtypes.html#string-methods
+https://docs.python.org/3/library/stdtypes.html#string-methods
 
 ## コレクション型
 文字列も不変シーケンス（コレクション）型のひとつだが、すでに説明したので省略する。

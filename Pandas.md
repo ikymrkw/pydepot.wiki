@@ -66,7 +66,7 @@ df3 = df2.dropna(how='all', axis=1)
 df4 = df.set_index('session')  # => DataFrame
 # index を 'session' にした DataFrame を返す
 
-protos = [ df4.loc[sess_id, 'protocol'] for s in df3['session'] ]
+protos = [ df4.loc[sess_id, 'protocol'] for sess_id in df3['session'] ]
 df3['protocol'] = protos  # df3にprotocol列を追加（または更新）
 
 # 行の追加
@@ -101,6 +101,13 @@ df = pd.concat([df1, df2], ignore_index=True)  # indexが重複している場�
 
 ```df.loc[slice]``` は行ラベルを slice で参照し、データを返す。
 ```df.loc[label, label]``` は行、列の順で参照し、該当するデータを返す。
+
+for文でループしたいときは、iterrows() を使うのがよい。
+```python
+for index, row in iterrows():
+    no = row['No']
+    ...
+```
 
 ### 登場数を数え上げる
 Series.value_counts() で数えることができる。デフォルトでは多い順にソートされる。

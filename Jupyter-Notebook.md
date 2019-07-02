@@ -1,6 +1,8 @@
 - Jupyter Documentation: https://jupyter.readthedocs.io/en/latest/
 
 ## IPython の機能とマジックコマンド
+```式``` とすると式の結果が表示される。表示されるのは結果オブジェクトをreprしたもの。
+
 ``obj?`` とするとオブジェクトの情報が表示される。
 
 ``obj??`` とするともっと詳細な情報が表示される。

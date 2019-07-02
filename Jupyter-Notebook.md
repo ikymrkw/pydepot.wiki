@@ -1,11 +1,12 @@
 - Jupyter Documentation: https://jupyter.readthedocs.io/en/latest/
 
-## IPython introspection
+## IPython の機能とマジックコマンド
 ``obj?`` とするとオブジェクトの情報が表示される。
 
 ``obj??`` とするともっと詳細な情報が表示される。
 
-## IPython magic commands
+``!cmd`` とするとシステム上でコマンドを実行できる。
+
 ### matplotlib
 ``%matplotlib inline`` と書くと、プロット画像が画面に表示される。
 

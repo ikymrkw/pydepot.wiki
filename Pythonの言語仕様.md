@@ -557,7 +557,8 @@ generator は値が要求されるたびに yield で出力された値を返す
  len(seq)
  cmp(x, y)    # => bool
  str(obj)     # ユーザに見せる文字列にする
- repr(obj)    # デバッグ用の文字列にする（eval()で戻せる）
+ repr(obj)    # デバッグ用の文字列にする（eval(repr(obj))で戻せるように"classname(arg1,arg2,kw1=arg3"などとする）
+              # つまり数値や文字列は repr すればリテラルとしてエスケープされて出力される
  range(5)     # => [0, 1, 2, 3, 4]
  range(3,5)   # => [3, 4]
  range(1,8,2) # => [1, 3, 5, 7]

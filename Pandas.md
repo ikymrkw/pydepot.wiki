@@ -125,3 +125,9 @@ dfs = df.sort_values(['name', 'age'])
 dfs = df.sort_values(['name', 'age'], ascending=[True, False])
 dfs = dfs.reset_index(drop=True)  # インデックスを振り直し、元のインデックスは捨てる
 ```
+
+### 欠損値とNaN
+
+NaN は numpy.nan で表現される。NaN かどうかのチェックは numpy.isnan(v) を使うべき。
+
+TODO: dropna() とか fillna() とか。

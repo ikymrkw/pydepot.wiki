@@ -41,3 +41,8 @@ Windows に Anaconda でインストールした場合、 スタートメニュ�
 - Visual Studio Code に VS Code Jupyter Notebook Previewer 拡張機能をインストールする
 - NBViewer でブラウザで見る https://github.com/kokes/nbviewer.js
 - GitHub にアップロードして見る
+
+### Jupyter Notebook 内で補完を行う
+``conda install -y -c conda-forge jupyter_contrib_nbextensions`` して再起動。タブで候補が出る。
+
+https://qiita.com/SaitoTsutomu/items/1326e05eb992a8aa849d

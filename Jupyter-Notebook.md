@@ -32,6 +32,8 @@ from IPython.display import HTML
 HTML("""<a href='http://www.example.com/'>Link</a>""")
 ```
 
+[ipywidgets](https://ipywidgets.readthedocs.io/en/latest/) を使うとボタンなどのウィジェットを容易に配置できる。
+
 ## 設定、外部
 ### Notebook の起動ディレクトリを変更する
 起動時のディレクトリを変更するには、まず

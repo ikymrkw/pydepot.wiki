@@ -128,6 +128,9 @@ dfs = dfs.reset_index(drop=True)  # インデックスを振り直し、元の�
 
 ### 欠損値とNaN
 
-NaN は numpy.nan で表現される。NaN かどうかのチェックは numpy.isnan(v) を使うべき。
+NaN は ``numpy.nan`` で表現される。
+
+NaN かどうかのチェックは ``numpy.isnan(v)`` を使う。
+``v == numpy.nan`` としてはいけない（``numpy.nan==numpy.nan``は``False``になる）。
 
 TODO: dropna() とか fillna() とか。

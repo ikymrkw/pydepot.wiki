@@ -24,6 +24,14 @@
 
 ``%whos`` とすると、変数の型や値も表示する。
 
+## 可視化
+
+### HTML を表示
+```python
+from IPython.display import HTML
+HTML("""<a href='http://www.example.com/'>Link</a>""")
+```
+
 ## 設定、外部
 ### Notebook の起動ディレクトリを変更する
 起動時のディレクトリを変更するには、まず

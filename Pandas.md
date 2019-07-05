@@ -132,5 +132,6 @@ NaN は ``numpy.nan`` で表現される。
 
 NaN かどうかのチェックは ``numpy.isnan(v)`` を使う。
 ``v == numpy.nan`` としてはいけない（``numpy.nan==numpy.nan``は``False``になる）。
+``numpy.isnan(None)`` もできない（TypeError が raise される）ので注意。
 
 TODO: dropna() とか fillna() とか。

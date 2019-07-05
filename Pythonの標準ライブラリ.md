@@ -309,10 +309,12 @@ robinに入っていたETでは未対応だった。この場合、"{namespaceur
  hashlib.md5('abc').hexdigest()  # 16進文字列を返す。他に sha1(), sha256() など。
 ```
 
-# バイト列 (bytearray)
+# バイト列 (bytes, bytearray)
 Python 2 では文字列型がバイトの列なので、バイト列を文字列型として扱うこともできるが、その要素は文字(要素数1の文字列)なので整数としての扱いが少々不便（chrやordを入れないといけない）。
 
-bytearray は 0～255 の int の配列として使える。ほぼ文字列型と同様のメソッドが利用可能。
+bytes と bytearray は 0～255 の int の配列として使える。ほぼ文字列型と同様のメソッドが利用可能。
+両者の違いは bytes が不変 (str や tuple と同様)、bytearray が可変 (list と同様) なことで、
+それ以外はほぼ同様の操作が可能。
 
 ```python
  # 生成

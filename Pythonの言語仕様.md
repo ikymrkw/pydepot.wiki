@@ -619,7 +619,7 @@ generator は値が要求されるたびに yield で出力された値を返す
          self.id = "HogeHoge"
 ```
 
-初期化メソッド（コンストラクタ）は __init__ という名前で定義する。
+初期化メソッド（コンストラクタ）は ``__init__`` という名前で定義する。
 ```python
  class Node4:
      def __init__(self, arg):  # 引数はなくてもよい

@@ -12,4 +12,5 @@
 - [[Matplotlib]]
 
 ## 開発環境
+- [[Anaconda]]
 - [[Jupyter Notebook]]

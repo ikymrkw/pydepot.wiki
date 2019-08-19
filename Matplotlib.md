@@ -1,2 +1,28 @@
 - [[グラフ|Matplotlib_グラフ]]
 - [[散布図|Matplotlib_散布図]]
+
+## FAQ
+### 非GUI環境で画像ファイルを出力するには
+非X環境のLinux等で matplotlib を実行すると「DISPLAY 環境変数がない」などと怒られるが、
+```matplotlib.use('Agg')``` とするとGUIがなくても実行できる。
+
+### テキストに日本語を使うには
+何もせず日本語を使うと、日本語文字は四角で代替表示されてしまう。
+
+1. まず matplotlib に日本語フォントを認識させる。
+
+次のようにすると現在認識されているフォントのリストを得られる。
+```python
+import matplotlib.font_manager as fm
+fm.findSystemFonts()
+```
+
+認識させるには普通にフォントをインストールすればよいが、matplotlib がフォントリストをキャッシュしているので、キャッシュをクリアして再認識させる必要がある。Windowsなら ```~/.matplotlib/```、Linux なら ```~/.cache/matplotlib/``` にJSON形式のファイルがあるので、これを削除すればよい。
+
+2. matplotlib の使うフォントを変更する
+
+1度だけ変えるには次のようにする。
+```python
+jfont = {'family': 'IPAexGothic'}
+ax.set_xlabel('経度', **jfont)
+```

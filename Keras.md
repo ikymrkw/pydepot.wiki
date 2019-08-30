@@ -31,3 +31,12 @@ from keras.utils.layer_utils import K
 get_1st_layer_output = K.function([model.layers[0].input], [model.layers[0].output])
 layer_output = get_1st_layer_output([x,])
 ```
+
+## 勾配を得る
+```python
+# Backend = TensorFlow の場合
+import keras.backend as K
+grads = K.gradients(model.output, model.input)  # model.output[:, label] あるラベルの出力だけならこうする
+sess = K.get_session()
+e_grads = sess.run(grads[0], feed_dict={model.input: np.array([x])})
+```

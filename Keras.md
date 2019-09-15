@@ -40,3 +40,13 @@ grads = K.gradients(model.output, model.input)  # model.output[:, label] ある�
 sess = K.get_session()
 e_grads = sess.run(grads[0], feed_dict={model.input: np.array([x])})
 ```
+
+## GPUを使わない
+```python
+# TensorFlowの場合
+import keras
+import tensorflow as tf
+import keras.backend as K
+
+K.tensorflow_backend.set_session(tf.Session(config=tf.ConfigProto(device_count = {'GPU': 0})))
+```

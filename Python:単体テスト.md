@@ -13,3 +13,8 @@ class TestHoge(unittest.TestCase):
 if __name__ == "__main__":
     unittest.main()
 ```
+
+上記のコードがファイル ``test_bar.py`` に保存されているなら、``python test_bar.py``で実行できる。
+
+またモジュールとして ``python -m unittest test_bar`` と実行することもできる
+（この場合 ``main`` を実行する部分は不要）。

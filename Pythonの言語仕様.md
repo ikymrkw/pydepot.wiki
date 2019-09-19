@@ -335,7 +335,8 @@ list(enumerate(L)) # リストから (番号, 要素) のペアを列挙する�
 sum(L)       # 合計。Lの要素が数値の場合のみ
 ```
 
-範囲を指定したリスト生成はリストそのものではできないので、range()関数を使う。<nowiki>range([start,] end[, step])</nowiki>
+範囲を指定したリスト生成はリストそのものではできないので、range()関数を使う。
+``range([start,] end[, step])``
 
 ### タプル
 
@@ -479,15 +480,15 @@ Python の流儀では、関数は様々な引数オブジェクトの型に広�
 ## さまざまな引数
 ```python
  ### 実引数
- f(1, L<nowiki>[0]</nowiki>)          # 通常の実引数指定
- f(name=L<nowiki>[0]</nowiki>, age=1) # キーワード実引数指定
+ f(1, L[0])          # 通常の実引数指定
+ f(name=L[0], age=1) # キーワード実引数指定
 
  ### 仮引数
  # 可変個仮引数
  def f(*pargs)     # タプルに格納
  def f(**kargs)    # ディクショナリに格納（キーワード引数のみで呼び出し可能）
  
- def f(x=<nowiki>''</nowiki>, y=1) # デフォルト値付き
+ def f(x='', y=1) # デフォルト値付き
 ```
 
 引数の形式は混在可能だが、順序制約がある。
@@ -691,7 +692,7 @@ C.z  # = 3  # クラス変数の値は変わっていない
  x.__rmul__(y)              == y * x
  x.__rmod__(y)              == y % x
  x.__getattribute__('name') == x.name
- x.__getitem__('name')      == <nowiki>x[name]</nowiki>
+ x.__getitem__('name')      == x[name]
  x.__getslice__(i,j)        == x[i:j]
  x.__hash__()               == hash(x)
  x.__len__()                == len(x)

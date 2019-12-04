@@ -140,4 +140,18 @@ TODO: dropna() とか fillna() とか。
 
 Series から ndarray を取り出すには values プロパティを見る。
 
-''df['name'].values''
+```python
+df['name'].values
+```
+
+### データの保存
+他で再利用するなら csv や json などの形式が便利。
+
+効率や速度を重視するなら hdf や pickle が良い。
+```python
+df1.to_hdf('mydata.h5', 'main')
+df2.to_hdf('mydata.h5', 'sub')   # 第2引数はkeyで、1つのファイルに複数のテーブルを保存できる
+
+df3 = pd.read_hdf('mydata.h5', 'main')
+# complib='blosc' を付けると圧縮される（他のアルゴリズムでもよい）。大きいデータは圧縮したほうが速い。
+```

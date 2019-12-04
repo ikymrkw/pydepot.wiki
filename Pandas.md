@@ -135,3 +135,9 @@ NaN かどうかのチェックは ``numpy.isnan(v)`` を使う。
 ``numpy.isnan(None)`` もできない（TypeError が raise される）ので注意。
 
 TODO: dropna() とか fillna() とか。
+
+### Numpy配列 (ndarray) を取り出す
+
+Series から ndarray を取り出すには values プロパティを見る。
+
+''df['name'].values''

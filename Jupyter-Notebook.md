@@ -47,6 +47,17 @@ HTML("""<a href='http://www.example.com/'>Link</a>""")
 Windows に Anaconda でインストールした場合、 スタートメニューなどのショートカットは引数に $USERPROFILE (?) が
 付けてある。するとこのディレクトリで開いてしまうので、引数を消すなどの対応が必要。
 
+### 起動するWebブラウザを変える
+Windowsの場合、上記と同様に jupyter_notebook_config.py に次のように書く。
+```python
+import webbrowser
+webbrowser.register('chrome', None, webbrowser.GenericBrowser("C:/Program Files (x86)/Google/Chrome/Application/chrome.exe"))
+c.NotebookApp.browser = 'chrome'
+```
+
+### 他ホストからアクセスする
+上記と同様に jupyter_notebook_config.py の ``c.NotebookApp.ip = 'localhost'`` の値を ``'*'`` にする。
+
 ### Jupyter プロセスを立ち上げずに Notebook (.ipynbファイル) を閲覧する
 - Visual Studio Code に VS Code Jupyter Notebook Previewer 拡張機能をインストールする
 - NBViewer でブラウザで見る https://github.com/kokes/nbviewer.js

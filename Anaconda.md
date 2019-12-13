@@ -1,3 +1,12 @@
+### 環境の作成と切り替え
+たとえば、 Python 3 の入っている (baseの) Anaconda 環境で Python 2.7 を使えるようにしたい場合。
+
+ # py27 環境を作成
+ conda create -n py27 python=2.7 anaconda
+ # アクティベート
+ conda activate py27
+ # コマンドプロンプト先頭の括弧部分が (base) から (py27) になる
+
 ### Tips
 
 (Windows:) （自ユーザだけでなく）システムワイドにインストールした場合、 Anaconda Prompt を管理者として起動しないと、パッケージのインストールなどができないことがある。

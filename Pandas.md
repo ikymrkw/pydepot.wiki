@@ -40,6 +40,8 @@ pd.read_json(FILENAME, lines=True)  # 1行が1JSONのテキスト
 ```
 
 ### 基本操作
+
+#### 内容確認
 ```python
 # 外形確認
 df.shape     # => (rows, cols)
@@ -66,7 +68,10 @@ df['eventid'].unique()  # => array
 
 # 欠損値チェック
 df.isna().sum()  # { 列: 欠損値の数 } の Series を返す
- 
+```
+
+#### 参照
+```python 
 # 検索
 df2 = df.query('eventid="cowrie.login.success" or eventid="cowrie.login.failed"')
 

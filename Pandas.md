@@ -48,12 +48,22 @@ df.tail()
 df.describe()  # 各列の平均などの統計値
 df.corr()      # 列間の相関
 
+# 列間の相関を可視化
+plt.matshow(df.corr())
+plt.colorbar()
+plt.show()
+
 # 列間の関係を散布図で表示
-from pandas.plotting import scatter_matrix
-_ = scatter_matrix(df, figsize=(15, 15))
+_ = pd.plotting.scatter_matrix(df, figsize=(15, 15))
+
+# 列間の関係をペアプロット
+sns.pairplot(df, hue='{label_col_name}')
 
 # 入っている値のリスト
 df['eventid'].unique()  # => array
+
+# 欠損値チェック
+df.isna().sum()  # { 列: 欠損値の数 } の Series を返す
  
 # 検索
 df2 = df.query('eventid="cowrie.login.success" or eventid="cowrie.login.failed"')

@@ -159,14 +159,21 @@ NaN かどうかのチェックは ``numpy.isnan(v)`` を使う。
 
 TODO: dropna() とか fillna() とか。
 
-### 配列を取り出す
+### 配列・リストを取り出す
 
+NumPy配列 (ndarray) または PandasArray への変換
 ```python
 df['name'].to_numpy()           # => ndarray
 df['name'].to_numpy(copy=True)  # => ndarray (複製)
 df['name'].array                # => PandasArray
 
 df['name'].values  # Pandasではvaluesもあるが、現在は非推奨
+```
+
+PythonのListにするには、ndarray.tolist() を使う。
+```python
+df['name'].to_numpy().tolist()
+df['name'].values.tolist()  # 古いPandasの場合
 ```
 
 ### データの保存

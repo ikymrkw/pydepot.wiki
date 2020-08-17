@@ -14,6 +14,8 @@ http://pandas.pydata.org/pandas-docs/stable/
 import pandas as pd
 ```
 
+バージョン確認は ```print("version =", pd.__version__)```
+
 ### DataFrameの生成
 ```python
 # 2次元リストの場合、行ラベルと列ラベルが自動で振られた行列になる

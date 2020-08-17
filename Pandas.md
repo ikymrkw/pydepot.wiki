@@ -71,10 +71,36 @@ df.isna().sum()  # { 列: 欠損値の数 } の Series を返す
 ```
 
 #### 参照
+``df[slice]`` や ``df.loc[slice]``, ``df.loc[slice, slice]`` が使える。
+これらはラベルで参照し、結果が1次元なら```Series```を、2次元なら```DataFrame```を返す。
+（```df.loc[slice, slice]``` で値が1個になったらその値そのものを返す。）
+
+```df[slice]``` は列ラベルを slice で参照し、インデックスと指定された列のみから成るデータを返す。
+列ラベルが数値や時刻の場合は、```df[1]```, ```df[1:3]``` などが使える。
+列ラベルが文字列の場合は、```df['name']``` など。
+```df[:]``` はどちらの場合も使える。
+
+```df[expr]``` は条件式を書ける。
+```df[df.name == 'John']``` とか ```df[df.age > 10]``` とか。
+これは該当行のみ（列はすべて）から成る```DataFrame```を返す。
+
+```df.loc[slice]``` は行ラベルを slice で参照し、データを返す。
+```df.loc[label, label]``` は行、列の順で参照し、該当するデータを返す。
+
+for文でループしたいときは、iterrows() を使うのがよい。
+```python
+for index, row in iterrows():
+    no = row['No']
+    ...
+```
+
 ```python 
 # 検索
 df2 = df.query('eventid="cowrie.login.success" or eventid="cowrie.login.failed"')
+```
 
+#### セルの操作
+```python
 # NaNしかない列を削除（非破壊的）
 df3 = df2.dropna(how='all', axis=1)
 # axis=0なら列を消す
@@ -100,30 +126,10 @@ df2 = pd.DataFrame(...)
 df = pd.concat([df1, df2])
 df = pd.concat([df1, df2], sort=True)  # Pandasの後方互換性のため、付けないと警告が出る
 df = pd.concat([df1, df2], ignore_index=True)  # indexが重複している場合、無視して付け直す
-```
 
-### 参照
-``df[slice]`` や ``df.loc[slice]``, ``df.loc[slice, slice]`` が使える。
-これらはラベルで参照し、結果が1次元なら```Series```を、2次元なら```DataFrame```を返す。
-（```df.loc[slice, slice]``` で値が1個になったらその値そのものを返す。）
-
-```df[slice]``` は列ラベルを slice で参照し、インデックスと指定された列のみから成るデータを返す。
-列ラベルが数値や時刻の場合は、```df[1]```, ```df[1:3]``` などが使える。
-列ラベルが文字列の場合は、```df['name']``` など。
-```df[:]``` はどちらの場合も使える。
-
-```df[expr]``` は条件式を書ける。
-```df[df.name == 'John']``` とか ```df[df.age > 10]``` とか。
-これは該当行のみ（列はすべて）から成る```DataFrame```を返す。
-
-```df.loc[slice]``` は行ラベルを slice で参照し、データを返す。
-```df.loc[label, label]``` は行、列の順で参照し、該当するデータを返す。
-
-for文でループしたいときは、iterrows() を使うのがよい。
-```python
-for index, row in iterrows():
-    no = row['No']
-    ...
+# 列の削除
+df2 = df[df.columns.drop['col1']]
+df3 = df[df.columns.drop[('col2', 'col3')]]
 ```
 
 ### 登場数を数え上げる
@@ -153,12 +159,14 @@ NaN かどうかのチェックは ``numpy.isnan(v)`` を使う。
 
 TODO: dropna() とか fillna() とか。
 
-### Numpy配列 (ndarray) を取り出す
-
-Series から ndarray を取り出すには values プロパティを見る。
+### 配列を取り出す
 
 ```python
-df['name'].values
+df['name'].to_numpy()           # => ndarray
+df['name'].to_numpy(copy=True)  # => ndarray (複製)
+df['name'].array                # => PandasArray
+
+df['name'].values  # Pandasではvaluesもあるが、現在は非推奨
 ```
 
 ### データの保存

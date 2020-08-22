@@ -11,7 +11,7 @@
 ## データ処理
 - [[NumPy]]
 - [[Pandas]]
-- [[sklearn]] (Scikit-Learn)
+- [[Scikit-Learn]]
 - [[Matplotlib]]
 
 ## 開発環境

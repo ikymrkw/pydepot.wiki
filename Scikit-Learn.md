@@ -19,5 +19,6 @@ for (train_index, test_index) in sss.split(X, y):
 - ``test_size`` はテストデータの割合。デフォルト 0.1。
 - ``random_state`` は乱数を制御するシード（またはRandomStateインスタンス）。デフォルト None（新規乱数）。
 
+``sss.split(...)`` の戻り値は generator なので、イテレータ文脈（for x in ..., list(...), リスト内包表記など）で使うか、``__next__()`` を明示的に呼んでやる必要がある。
 
 層化分割 k-fold CV は [StratifiedKFold](https://scikit-learn.org/stable/modules/generated/sklearn.model_selection.StratifiedKFold.html) を使うとより便利。

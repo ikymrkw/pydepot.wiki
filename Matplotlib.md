@@ -10,7 +10,9 @@
 x = np.linspace(-1.0, 1.0)
 y = np.linspace(-1.0, 1.0)
 X, Y = np.meshgrid(x, y)
-plt.contour(X, Y, f(X, Y))
+plt.contour(X, Y, f(X, Y))  # または contourf
+plt.axes().set_aspect('equal')  # オプション: 縦横軸のスケールを合わせる
+plt.colorbar()  # オプション: 
 plt.show()
 ```
 

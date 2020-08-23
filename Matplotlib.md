@@ -5,6 +5,15 @@
 - ヒストグラム
     - ```plt.hist(x, bins=100)``` のようにする。デフォルトのビン数は10。
 
+等高線図
+```python
+x = np.linspace(-1.0, 1.0)
+y = np.linspace(-1.0, 1.0)
+X, Y = np.meshgrid(x, y)
+plt.contour(X, Y, f(X, Y))
+plt.show()
+```
+
 ## FAQ
 ### 非GUI環境で画像ファイルを出力するには
 非X環境のLinux等で matplotlib を実行すると「DISPLAY 環境変数がない」などと怒られるが、

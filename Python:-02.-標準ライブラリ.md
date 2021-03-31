@@ -81,6 +81,13 @@ p.communicate() 時の標準入力・出力・エラー出力はデフォルト�
  for line in sys.stdin: ...  # 標準入力の場合
 ```
 
+## ioモジュール
+```python
+ import io
+ f = io.StringIO(text)
+ lines = f.readlines()
+```
+
 ## osモジュール
 ```python
  chdir('path')
@@ -94,6 +101,9 @@ p.communicate() 時の標準入力・出力・エラー出力はデフォルト�
  listdir('path')
  walk('path'[, topdown=True][, onerror=None])  # ジェネレータを返す。
      # 要素は (ディレクトリ名, 子ディレクトリのリスト, ファイルのリスト) の三つ組（タプル）。
+ os.path.exists('path')
+ os.path.isfile('path')
+ os.path.isdir('path')
 ```
 
 # 乱数

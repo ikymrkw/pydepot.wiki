@@ -37,6 +37,11 @@ df.columns # = Index(['age', 'name'], dtype='object')
 pd.read_json(JSONSTRING)
 pd.read_json(FILENAME)
 pd.read_json(FILENAME, lines=True)  # 1行が1JSONのテキスト
+
+# 補足：
+# PandasはPythonコード上で1行ずつ追加していくような生成には向いていない。
+# リストのリストを作ってからDataFrameにするか、CSVファイルなどに書いて
+# 読み込むほうがよい。
 ```
 
 ### 基本操作
@@ -119,6 +124,10 @@ df.loc[15] = [0, 1, 2]
 # インデックスを自動採番で付けたいときは次のようにする
 s = pd.Series( [0, 1, 2], index=df.columns )
 df = df.append( s, ignore_index=True )  # append は新しい DataFrame を返すだけなことに注意
+# 補足：
+# PandasはPythonコード上で1行ずつ追加していくような生成には向いていない。
+# リストのリストを作ってからDataFrameにするか、CSVファイルなどに書いて
+# 読み込むほうがよい。
 
 # DataFrameの結合（行方向の結合）
 df1 = pd.DataFrame(...)
@@ -126,6 +135,10 @@ df2 = pd.DataFrame(...)
 df = pd.concat([df1, df2])
 df = pd.concat([df1, df2], sort=True)  # Pandasの後方互換性のため、付けないと警告が出る
 df = pd.concat([df1, df2], ignore_index=True)  # indexが重複している場合、無視して付け直す
+
+# 行の削除
+df2 = df.drop(行インデックスのリスト)
+df2 = df.drop(df[df.age > 17].index)  # ある列の値を条件にして該当する行を削除
 
 # 列の削除
 df2 = df[df.columns.drop['col1']]

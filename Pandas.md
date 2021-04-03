@@ -191,6 +191,13 @@ df['name'].values.tolist()  # 古いPandasの場合
 
 ### データの保存
 他で再利用するなら csv や json などの形式が便利。
+```python
+df.to_csv()  # 複数行の文字列を返す
+df.to_csv('xyz.csv')  # ファイルに書き出す
+# デフォルトでは index=True なので（自動的に付けられたものも含む）行インデックスも（空列名で）書きだされる。
+# 不要な場合は index=False をつける
+df.to_csv(index=False)
+```
 
 効率や速度を重視するなら hdf や pickle が良い。
 ```python

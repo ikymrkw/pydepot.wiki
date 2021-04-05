@@ -33,6 +33,9 @@ df.shape  # = (2, 2)
 df.index   # = RangeIndex(start=0, stop=2, step=1)
 df.columns # = Index(['age', 'name'], dtype='object')
 
+# （属性：属性値リスト）の辞書からも生成できる
+df = DataFrame({ 'name': ['alice', 'bob'], 'age': [12, 9] })
+
 # JSONからデータフレームへ変換
 pd.read_json(JSONSTRING)
 pd.read_json(FILENAME)

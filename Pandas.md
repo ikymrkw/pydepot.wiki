@@ -44,6 +44,32 @@ pd.read_json(FILENAME, lines=True)  # 1行が1JSONのテキスト
 # 読み込むほうがよい。
 ```
 
+### インデックス
+DataFrame は必ずインデックスをもつ。インデックスは各行を一意に特定できる（特別な）列のこと。
+
+デフォルトでは DataFrame は各行に自動で自然数のインデックスをつける。
+
+特定の列をインデックスにしたい場合は、set_index()で後から指定する。
+CSVから読み込む場合は生成時に指定可能（DataFrame()で生成する場合はおすすめしない）。
+```python
+ # 後から指定
+ df = df.set_index('userid')
+ # 生成時
+ df = pd.read_csv('abc.csv', index_col='userid')
+```
+
+指定したインデックスを忘れて、デフォルトに戻す（自然数の自動採番にする）こともできる。
+```python
+ df = df.reset_index()
+```
+
+インデックス（特に自動採番されたインデックス）に名前を付けるには：
+```python
+ df.index.name = 'rowid'
+ # 保存時だけでよければ、保存メソッドにも命名機能がある
+ df.to_csv('abc.csv', index_label='row_id')
+```
+
 ### 基本操作
 
 #### 内容確認

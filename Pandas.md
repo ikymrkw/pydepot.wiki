@@ -170,8 +170,8 @@ df2 = df.drop(行インデックスのリスト)
 df2 = df.drop(df[df.age > 17].index)  # ある列の値を条件にして該当する行を削除
 
 # 列の削除
-df2 = df[df.columns.drop['col1']]
-df3 = df[df.columns.drop[('col2', 'col3')]]
+df2 = df[df.columns.drop('col1')]
+df3 = df[df.columns.drop(('col2', 'col3'))]
 ```
 
 ### 登場数を数え上げる

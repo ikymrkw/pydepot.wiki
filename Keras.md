@@ -1,9 +1,11 @@
 ## モデルの定義と構築
 ```python
-from keras.models import Sequential
+from tensorflow import keras
 
-model = Sequential()
-model.add(Dense(...))
+model = keras.Sequential()
+model.add(keras.layers.Dense(...))
+...
+# または keras.Sequential([keras.layers.Dense(...), ...]) とする
 model.compile(...)
 
 # モデル構造の表示

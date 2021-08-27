@@ -13,6 +13,7 @@
 - [[Pandas]]
 - [[Scikit-Learn]]
 - [[Matplotlib]]
+- [[TensorFlow]]
 
 ## 開発環境
 - [[Anaconda]]

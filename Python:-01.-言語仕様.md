@@ -763,13 +763,13 @@ except ... as ... とすることで、例外オブジェクトを指定した�
 
 ## アサーション
 ```python
- assert <var>test</var>, data
+ assert test式, data
 ```
 
 この assert 文は次の条件付 raise と同じ。
 ```python
  if __debug__:
-     if not <var>test</var>:
+     if not test式:
          raise AssertionError, data
 ```
 ただし、__debug__ は -O フラグがなければ 1 になるビルトイン名。

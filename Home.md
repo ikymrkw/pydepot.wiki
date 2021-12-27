@@ -16,5 +16,6 @@
 - [[TensorFlow]]
 
 ## 開発環境
-- [[Anaconda]]
+- [[Visual Studio Code]]
 - [[Jupyter Notebook]]
+- [[Anaconda]]

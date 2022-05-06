@@ -2,7 +2,7 @@ Python の仮想的な実行環境を作るもの。すごく簡単に言うと�
 
 歴史的には virtualenv やら pyenv やらあったが、 Python 3.x から本家のライブラリとして統合されたらしい。なので、特に何もインストールしなくても使える venv を使っておけば OK。
 
-基本的な使い方
+## 使い方
 
 `python -m venv 環境名` で新しい環境を作る。環境名はパス（通常は相対パス）なので、たとえば `abc` とすればカレントに `abc` というディレクトリが作られる。そこが新しい仮想環境のファイルが格納される場所になる。以下環境名は `abc` とする。（Windows インストーラで Python をインストールした場合は `python` の代わりに `py` のほうが良いだろう。）
 
@@ -12,5 +12,9 @@ Python の仮想的な実行環境を作るもの。すごく簡単に言うと�
 
 仮想環境内で `pip install` などを実行すると、本来の Python 環境に依存せずに仮想環境内にだけライブラリをインストールできる。
 
-Windows での細かい話: activate.bat を実行すると別のシェルが起動して終了してしまうことがあるようだ。 activate だけのほうがいいらしい（詳細・原因は不明）。 DOSプロンプトではなく PowerShell を使うこともでき、その場合は `abc\Scripts\Activate.ps1` を実行する（`.ps1` はなくても／ないほうがいいかも）。ただし実行権限がなくて拒否されることがあるので、初回のみ `Set-ExecutionPolicy RemoteSigned -Scope CurrentUser -Force` を先に実行する必要があるらしい。
+### Windows での細かい話
+
+activate.bat を実行すると別のシェルが起動して終了してしまうことがあるようだ。 activate だけのほうがいいらしい（詳細・原因は不明）。
+
+DOSプロンプトではなく PowerShell を使うこともでき、その場合は `abc\Scripts\Activate.ps1` を実行する（`.ps1` はなくても／ないほうがいいかも）。ただし実行権限がなくて拒否されることがあるので、初回のみ `Set-ExecutionPolicy RemoteSigned -Scope CurrentUser -Force` を先に実行する必要があるらしい。
 

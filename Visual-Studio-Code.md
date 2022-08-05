@@ -12,5 +12,24 @@
     - venv が有効になった VSCode のターミナルから pip install XXX としてもいけそうな気がするが、ダメだったような気もする。（要確認）
         - VSCode から直接 Jupyter Notebook を使っている場合は、Jupyter Serverが使っている環境にインストールする必要がある。Notebook のセル上で、`%pip install XXX` とするのがいちばん簡単だろう。
 
+## とりあえずこれやっとけ
 
+https://qiita.com/sin9270/items/85e2dab4c0144c79987d
 
+- 拡張
+    - Error Lens
+    - indent-rainbow
+    - Trailing Space
+    - autoDocstring
+- 設定
+    - Insert Final Newline
+    - Trim Trailing Whitespace
+    - black : pip install black してパスを Formatting の設定に入れる。
+              できれば --line-length=79 を加える。
+              python formatting provider を autopep8 から black にする
+    - flake8 : pip install flake8 してパスを Linting の設定に入れる
+               flake8 の出力はすべて Warning にするのがよい
+    - isort : pip install isort してパスを Sort Imports の設定に入れる
+              好みで save 時に自動で実行されるようにしてもいい
+    - mypy : linting の設定で mypy を有効にする、出力レベルは info か
+             Mypy Args でカスタマイズできる

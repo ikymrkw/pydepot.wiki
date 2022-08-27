@@ -34,3 +34,7 @@ https://qiita.com/sin9270/items/85e2dab4c0144c79987d
               好みで save 時に自動で実行されるようにしてもいい
     - mypy : linting の設定で mypy を有効にする、出力レベルは info か
              Mypy Args でカスタマイズできる
+
+自分の好み：
+- indent-rainbow はうざいので無効に
+- flake8 args に --extend-ignore=W293 : 空行のインデントを警告しない（必要なら formatter が直すので、人間に指摘して直させるのはやめる）

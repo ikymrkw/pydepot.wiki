@@ -1,4 +1,4 @@
-手軽に機械学習環境を作るには virtualenv (venv) + VSCode が良い。
+手軽に機械学習環境を作るには virtualenv (venv) + VSCode が良い。（個人利用・学術利用なら venv の代わりに Anaconda のほうが簡単。）
 
 - 事前準備
     - VSCode をインストールし、Python拡張機能を入れておく。

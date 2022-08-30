@@ -59,7 +59,7 @@ LGBルール：Pythonインタプリタはある名前が指すものを探す�
 x = 123  # グローバル変数
 
 def f():
-    a = x * 2  # x をグローバル変数を参照するつもりでも UnboundLocalError になる
+    a = x * 2  # グローバル変数 x を参照するつもりでも UnboundLocalError になる、なぜなら
     ...
     for i in range(20):
         x, y = i, i**2  # ここでローカル変数 x に代入しているため

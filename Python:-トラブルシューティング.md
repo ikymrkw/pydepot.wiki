@@ -7,3 +7,15 @@ print などで標準出力（パイプ、リダイレクトなど）に書き�
 
 標準入力の文字符号化は ```sys.stdin.encoding``` に格納されている（```stdout```, ```stderr``` も同様）。
 これを変更するには ```sys.stdin = codec.getreader('utf-8')(sys.stdin)``` とする。
+
+## urllib にプロクシを使わせる
+
+環境変数 `http_proxy` および `https_proxy` を設定すればよい。
+
+Python コード内から設定することも可能。
+```python
+import os
+proxy_url = 'http://user:pass@host:port'
+os.environ['http_proxy'] = proxy_url
+os.environ['https_proxy'] = proxy_url
+```

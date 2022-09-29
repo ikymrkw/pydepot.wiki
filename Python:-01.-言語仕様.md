@@ -111,7 +111,7 @@ else:
 
 構文上、空のブロックは書けないので、何もしない pass というステートメントがある。
 ```python
-while doSomething(): pass  # doSomething() が 0 以外を返すまでループ
+while doSomething(): pass  # doSomething() が False （と解釈される値）を返すまでループ
 # または
 while doSomething():
     pass

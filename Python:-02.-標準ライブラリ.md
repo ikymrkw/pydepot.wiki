@@ -344,3 +344,30 @@ bytes と bytearray は 0～255 の int の配列として使える。ほぼ文�
  ''.join(["%02x" % b for b in bb])   # 16進数表現。hex()は使えない。
  str(bb)                             # バイト文字列
 ```
+
+# Enum
+```python
+from enum import Enum
+
+class Land(Enum):
+    HOKKAIDO = 0
+    HONSHU = 1
+    SHIKOKU = 2
+    KYUSHU = 3    # 値は整数じゃなくてもよい。文字列などでもなんでもよい。
+
+start = Land.HOKKAIDO
+```
+
+```python
+from enum import Enum, auto
+
+class X(Enum):
+    A = auto()
+    B = auto()
+```
+
+```python
+from enum import Enum
+Language = Enum('Language', 'EN JP FR')
+lang = Language.EN
+```

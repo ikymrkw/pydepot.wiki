@@ -96,7 +96,7 @@ func()
 ``abcd`` はモジュールではないので、そのままではメンバーを持てない。つまり
 ```python
 import abcd
-abcd.xyz.func()     # これはできない（abcd.xyz が存在しない）
+abcd.xyz.func()     # abcd.xyz が存在しないのでエラー
 ```
 のように、``abcd.xyz`` という参照はできない（``import``文でのみ可能）。
 

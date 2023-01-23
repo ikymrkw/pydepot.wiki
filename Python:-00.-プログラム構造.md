@@ -58,3 +58,50 @@ mod1.py というファイルがあったとする。
 
 ## パッケージ
 複数のモジュールを集めたものをパッケージと呼ぶ。パッケージは、ファイル構成上はディレクトリに該当する。パッケージとして扱いたいディレクトリには ``__init__.py`` を配置する必要がある。
+
+たとえば次のようなファイル配置のとき
+```
+abcd/
+abcd/__init__.py
+abcd/xyz.py
+test.py
+```
+
+test.py には次のいずれかを書くことができる（同時に書いてもいいが、わかりにくいし、あまり意味はない）。
+```python
+# ケース1
+import abcd.xyz
+abcd.xyz.func()
+
+# ケース2
+from abcd import xyz
+xyz.func()
+
+# ケース3
+from abcd.xyz import func
+func()
+```
+
+またいずれも ``as nnn`` を加えて短い名前や別の名前としてインポートしても構わない。
+
+``abcd`` はディレクトリなので、import 文におけるパッケージ／モジュール指定以外ではメンバーは持てないが、
+``__init__.py`` 内でメンバーを読み込むことにより import した側でもメンバーへアクセスできるようになる。
+
+```python
+# __init__.py において:
+import abcd.xyz as xyz  # 相対パスではないことに注意
+from abcd.xyz import func
+NNN = 999
+
+# test.py において:
+import abcd
+abcd.xyz.func()
+abcd.func()
+abcd.NNN
+```
+
+また ``from abcd import *`` を許容するには、 ``__init__.py`` に次のように書く。
+```python
+# __init__.py:
+__all__ = ["xyz"]  # これによってディレクトリ内のすべてのモジュールがロードされてしまうことを防ぐ
+```

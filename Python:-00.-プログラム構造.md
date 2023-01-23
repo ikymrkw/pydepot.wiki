@@ -39,9 +39,16 @@ mod1.py というファイルがあったとする。
  from mod1 import func_b
  func_b(...)
  
- # 名前を変えてインポート（from ... import ... as ... も可能）
+ # モジュール内の全メンバーをインポート
+ from mod1 import *
+ func_a(...), func_b(...)
+ 
+ # 名前を変えてインポート
  import mod1 as mmm
  mmm.func_a(...)
+ 
+ from mod1 import func_b as bbb
+ bbb(...)
 ```
 
 読み込む側から見ると、読み込むモジュール名（たとえば上記の mod1 など）は変数名にすぎない。ただの変数なので、代入文などで上書きすることが可能。

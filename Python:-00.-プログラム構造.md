@@ -82,7 +82,7 @@ from abcd.xyz import func
 func()
 ```
 
-またいずれも ``as nnn`` を加えて短い名前や別の名前としてインポートしても構わない。
+またいずれも ``as nnn`` を加えて短いまたは別の名前でインポートしても構わない。
 
 ``abcd`` はディレクトリなので、import 文におけるパッケージ／モジュール指定以外ではメンバーは持てないが、
 ``__init__.py`` 内でメンバーを読み込むことにより import した側でもメンバーへアクセスできるようになる。
@@ -100,7 +100,7 @@ abcd.func()
 abcd.NNN
 ```
 
-また ``from abcd import *`` を許容するには、 ``__init__.py`` に次のように書く。
+Star import ``from abcd import *`` を許容するには、 ``__init__.py`` に次のように書く。
 ```python
 # __init__.py:
 __all__ = ["xyz"]

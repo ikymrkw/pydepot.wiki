@@ -124,7 +124,8 @@ random モジュールに含まれる。
 
 ただし、これらは暗号学的安全ではない。必要なら PyCrypto モジュールの Crypto.Random を使う（後述）。
 
-# 文字符号化
+# 文字・文字列
+## 文字符号化
 文字列同士でよければ str.encode/decode メソッドでできる。
 ```python
  'ABC'.encode('hex')     # = '414243'
@@ -142,13 +143,13 @@ random モジュールに含まれる。
 
 なお、Python 3 では文字列（文字ストリーム）とバイト列（バイトストリーム）は厳密に区別されるようになったため、文字ストリームを返す sys.stdin をデコードすることはできない。sys.stdin.detach() とするとバイトストリームを得られるので、こちらを使うと良い。
 
-# Base64 と uuencode
+## Base64 と uuencode
 ```python
  'abc'.encode('base64')
  'abc'.encode('uu')
 ```
 
-# 正規表現
+## 正規表現
 re パッケージを使う。[https://docs.python.org/3/library/re.html#module-re]
 ```python
  import re
@@ -263,7 +264,8 @@ Eventなどを使って適切に処理すべき。
  ev.clear()
 ```
 
-# シリアライゼーション (Pickle)
+# 各種データの入出力
+## シリアライゼーション (Pickle)
 Pickle はシリアライゼーションのためのモジュール。
 ```python
  obj = range(100)
@@ -278,7 +280,6 @@ Pickle はシリアライゼーションのためのモジュール。
  input.close()
 ```
 
-# 各種データの入出力
 ## CSV
 読み込み
 ```python
@@ -300,7 +301,7 @@ root.find('.//customer')  # XPathサブセットで要素を指定
 ```
 
 名前空間については、名前空間のマップを指定して検索することができるらしいが、
-robinに入っていたETでは未対応だった。この場合、"{namespaceuri}tagname" というように
+自分のマシンに入っていたETでは未対応だった。この場合、"{namespaceuri}tagname" というように
 中括弧で囲って名前空間URIを書くしかないらしい。
 
 ## JSON
@@ -316,13 +317,14 @@ robinに入っていたETでは未対応だった。この場合、"{namespaceur
  data = json.loads(jsontext)
 ```
 
-# メッセージダイジェスト (hashlib)
+# バイトデータ
+## メッセージダイジェスト (hashlib)
 ```python
  import hashlib
  hashlib.md5('abc').hexdigest()  # 16進文字列を返す。他に sha1(), sha256() など。
 ```
 
-# バイト列 (bytes, bytearray)
+## バイト列 (bytes, bytearray)
 Python 2 では文字列型がバイトの列なので、バイト列を文字列型として扱うこともできるが、その要素は文字(要素数1の文字列)なので整数としての扱いが少々不便（chrやordを入れないといけない）。
 
 bytes と bytearray は 0～255 の int の配列として使える。ほぼ文字列型と同様のメソッドが利用可能。

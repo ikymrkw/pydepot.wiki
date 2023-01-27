@@ -86,6 +86,9 @@ p.communicate() 時の標準入力・出力・エラー出力はデフォルト�
  import io
  f = io.StringIO(text)
  lines = f.readlines()
+
+ # ただしこれと同じことが以下でできる:
+ lines = text.splitlines()
 ```
 
 ## osモジュール

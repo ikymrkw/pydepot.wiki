@@ -124,7 +124,47 @@ random モジュールに含まれる。
 
 ただし、これらは暗号学的安全ではない。必要なら PyCrypto モジュールの Crypto.Random を使う（後述）。
 
-# 文字・文字列
+# 文字・文字列・コンソール出力
+## フォーマッティング
+
+### print
+```python
+print(*objects, sep=' ', end='\n', file=sys.stdout, flush=False)
+```
+
+### Pretty Print (pprint)
+```python
+import pprint
+pprint.pprint(obj)
+s = pprint.pformat(obj)
+```
+
+### フォーマット済み文字列リテラル
+```python
+s = f"Results of the {year} {event}"
+```
+中括弧内には式を書ける。
+
+### str.format() メソッド
+```python
+s = "Results of the {} {}".format(year, event)
+```
+
+中括弧内に番号を書くことで、引数の位置を指定できる。
+```python
+s = "{1} and {0}".format("egg", "chicken")
+```
+
+中括弧内にキーワード引数名で指定することもできる。
+```python
+s = "This {food} is {adjective}".format(food='soup', adjective='hot')
+```
+
+中括弧内には書式指定を書くこともできる。
+```python
+s = "{1:2d} {0:3d} {2:.4f}".format(id, count, probability)
+```
+
 ## 文字符号化
 文字列同士でよければ str.encode/decode メソッドでできる。
 ```python

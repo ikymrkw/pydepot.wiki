@@ -166,13 +166,16 @@ s = "{1:2d} {0:3d} {2:.4f}".format(id, count, probability)
 ```
 
 ## 文字符号化
-文字列同士でよければ str.encode/decode メソッドでできる。
+文字列からの変換でよければ str.encode() メソッドでできる。
 ```python
+ 'ABC'.encode('utf-8')   # = b'ABC'  # デフォルトは 'utf-8'
+ 'ABC'.encode('utf-16')   # = b'\xff\xfeA\x00B\x00C\x00'
+ # 文字符号化以外に hex も使える
  'ABC'.encode('hex')     # = '414243'
  '414243'.decode('hex')  # = 'ABC'
- # hex 以外に utf-8 や base64 なども可能。
  
- # codecs.encode(s, encoding) や .decode(s, encoding) でもOK
+ # str.decode() はない。
+ # codecs.encode(s, encoding) や .decode(s, encoding) のほうが汎用性は高い
 ```
 ストリームを使いたい場合は codecs パッケージを使う。
 

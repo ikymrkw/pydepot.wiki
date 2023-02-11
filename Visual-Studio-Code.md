@@ -1,3 +1,13 @@
+## Tips
+
+### ワークスペースの作り方
+
+File > Open Folder... でフォルダを開き、 File > Save as Workspace... で拡張子 .code-workspace ファイルを保存する。
+
+次からは File > Open Workspace from File... や Open Recent... から開くことができる。
+
+## 機械学習の環境
+
 手軽に機械学習環境を作るには virtualenv (venv) + VSCode が良い。（個人利用・学術利用なら venv の代わりに Anaconda のほうが簡単。）
 
 - 事前準備

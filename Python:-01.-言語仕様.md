@@ -408,6 +408,9 @@ D.get(key[, default])  # D[key]と同じだが、デフォルト値を与えら�
 D.items()   #  (キー, 値) のリスト
 D.has_key('name')  # => True
 
+del D['key']  # 要素を削除
+D.clear()     # 全要素を削除
+
 # ディクショナリのキーと値を逆にする
 map(lambda v,k: (v,k), D.values(), D.keys())  # (v,k) を順に返すイテレータ
 # 上記のイテレータを list(...) に入れればリストになるし、

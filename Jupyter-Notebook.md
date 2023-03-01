@@ -73,6 +73,11 @@ c.NotebookApp.browser = 'chrome'
 - NBViewer を介してブラウザで見る https://github.com/kokes/nbviewer.js
 - GitHub / GitHub Enterprise / GitLab にアップロードして見る
 
+ターミナルで見るには次のようにするとよい。
+```shell
+jupyter nbconvert --stdout --to markdown pytorch.ipynb  # | less
+```
+
 ### Jupyter Notebook 内で補完を行う
 `conda install -y -c conda-forge jupyter_contrib_nbextensions` して再起動。タブで候補が出る。
 

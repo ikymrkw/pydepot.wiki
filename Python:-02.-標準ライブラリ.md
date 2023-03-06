@@ -92,13 +92,14 @@ p.communicate() 時の標準入力・出力・エラー出力はデフォルト�
 ```
 
 ## osモジュール
+https://docs.python.org/ja/3/library/os.html
 ```python
  chdir('path')
  getcwd()
  remove('path')
  rename('before', 'after')
  mkdir('path'[, 'mode']) 
- mkdirs('path'[, 'mode'])
+ makedirs('path'[, 'mode'][, exist_ok=True])  # 中間ディレクトリも作る。exist_ok=Trueなら既存でもOK
  rmdir('path')
  removedirs('path')
  listdir('path')

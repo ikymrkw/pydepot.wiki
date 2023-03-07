@@ -20,3 +20,4 @@
 - [[Visual Studio Code]]
 - [[Jupyter Notebook]]
 - [[Anaconda]]
+- [[Poetry]]

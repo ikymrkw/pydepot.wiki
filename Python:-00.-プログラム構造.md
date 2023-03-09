@@ -138,7 +138,7 @@ __all__ = ["xyz"]
 
 `sys.path` は `str` のリストであり、通常はシステムの Python インストール先にある `site-packages` などが指定されている。環境変数 `PYTHONPATH` があると、その値が `sys.path` の先頭に設定される（`PYTHONPATH` の書式は `PATH` と同じ）。`sys.path` はただのリストなので、Pythonコードの実行中に書き換えることもできる。
 
-独自のモジュールを作るとき、実行して試すのに `python pak1/pak2/module3.py` のようにしていると、 `import util` で `pak1/pak2/util.py` をインポートできてしまう。しかしこれは間違いで、 `module3.py' では `import pak1.pak2.util` と書くべきである。実行は次のいずれかをする:
+独自のモジュールを作るとき、実行して試すのに `python pak1/pak2/module3.py` のようにしていると、 `import util` で `pak1/pak2/util.py` をインポートできてしまう。しかしこれは間違いで、 `module3.py` では `import pak1.pak2.util` と書くべきである。実行は次のいずれかをする:
 - `python -m pak1.pak2.module3`
 - `import pak1.pak2.module3` を含む実行用のスクリプトを別途用意して、それを実行する
  

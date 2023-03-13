@@ -15,6 +15,7 @@
 - [[Scikit-Learn]]
 - [[Matplotlib]]
 - [[TensorFlow]]
+- [[実験ノウハウ]]
 
 ## 開発環境
 - [[Visual Studio Code]]

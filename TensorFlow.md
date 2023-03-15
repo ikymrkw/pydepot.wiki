@@ -7,11 +7,20 @@
 - 次のコードでGPUが使える状態になったか確認できる
   ```python
   from tensorflow.python.client import device_lib
-  device_lib.list_local_devices()
+  print(device_lib.list_local_devices())
   ```
   こんなメッセージが出てきたら成功
   ```
   Created device /device:GPU:0 with 4621 MB memory:  -> device: 0, name: NVIDIA GeForce GTX 1660 Ti, pci bus id: 0000:01:00.0, compute capability: 7.5
+  ...
+  name: "/device:GPU:0"
+  device_type: "GPU"
+  memory_limit: 4845731840
+  locality {
+    bus_id: 1
+    links {
+    }
+  }
   ```
 ### よくあるエラー
 - NUMA ノードエラー

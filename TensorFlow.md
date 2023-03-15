@@ -12,3 +12,6 @@ device_lib.list_local_devices()
     - `there must be at least one NUMA node, so returning NUMA node zero` が出た場合
     - これをする: https://gist.github.com/zrruziev/b93e1292bf2ee39284f834ec7397ee9f
         - OS側の問題で、 root 権限が必要
+          ```
+          lspci | grep -i nvidia
+          ```

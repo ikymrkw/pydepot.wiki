@@ -31,6 +31,6 @@
     - CUDA のパスが LD_LIBRARY_PATH に入っていないだけかもしれないので注意。 Ubuntu で、NVIDIA からの deb を使った場合、/usr/local/cuda*/lib64 あたりにある。
 - libnvinfer.so.7, libnvinfer_plugin.so.7 がない
     - TensorRT が入っていない。これはオプションなので入れなくてもよい。
-- libcudnn.so.* がない
+- libcudnn.so.8 がない
     - CuDNN が入っていない。
     - TF のページでは CuDNN 8.1.0 と指定されているが、 8.8.0 でも行けそう。CUDA 11.x に対応しているほうを入れること。

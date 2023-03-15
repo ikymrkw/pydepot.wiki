@@ -2,8 +2,8 @@
 - `pip install tensorflow` とする。`print(tf.__version__)` でバージョン確認。
     - 以前は `tensorflow-gpu` というパッケージが分かれていたが、今は `tensorflow` に統一されている
 - [TensorFlowのGPUサポートのページ](https://www.tensorflow.org/install/gpu)を見て NVIDIA のドライバーやライブラリをインストールする
-    - 古いCUDAが必要な場合は [CUDA Toolkit Archive](https://developer.nvidia.com/cuda-toolkit-archive) から入手
-        - たとえば 2023年3月時点で CUDA の最新版は 12.1 だが、 Tensorflow は 11.2 までしか対応していないので、 12.1 を入れても動かない。ソースコードから自分でビルドすればいけるのかもしれないが……
+    - 無闇に最新バージョンを入れないこと！
+    - 詳しくは下のエラー時の情報を見よ
 - 次のコードでGPUが使える状態になったか確認できる
   ```python
   from tensorflow.python.client import device_lib
@@ -27,10 +27,14 @@
       ```
 - CUDA のバージョン違い
     - ドライバーと CUDA のバージョンが不整合、と言われる（`nvidia-smi` でもエラーが出る）
-    - 上にも書いたとおり、 TF は CUDA 12.x に未対応（少なくともビルド済みパッケージは）。CUDA 11.x を入れるべし。 TF のサイトには CUDA 11.2 と書いてあるが、11.8 でも行けた（11.2 は 2021 年リリースだから、Ubuntu 22.04 LTS に対応した deb が配布されてない）
-    - CUDA のパスが LD_LIBRARY_PATH に入っていないだけかもしれないので注意。 Ubuntu で、NVIDIA からの deb を使った場合、/usr/local/cuda*/lib64 あたりにある。
+    - 2023年3月時点で CUDA の最新版は 12.1 だが、 Tensorflow は 11.2 のみ対応で、12.1 を入れても動かない。
+        - libcudart.so.11 を要求する。ソースコードから自分でビルドすれば対処可能かもしれないが、少なくともビルド済みのバイナリパッケージを使う限りは動かない。
+        - とはいえ、メジャーバージョンが 11 なら動きそうではある。CUDA 11.8 でも動きそうだった。
+        - というのも、CUDA 11.2 は 2021年リリースだから、Ubuntu 22.04 LTS 用の deb は用意されておらず、そうせざるを得ない。
+    - 古いバージョンのCUDAは [CUDA Toolkit Archive](https://developer.nvidia.com/cuda-toolkit-archive) から入手できる。
+    - CUDA 11 をインストールしたのに不整合な場合は、CUDA のある場所が LD_LIBRARY_PATH に入っていないだけかもしれない。 Ubuntu で、NVIDIA からの deb を使った場合、/usr/local/cuda*/lib64 あたりにある。
 - libnvinfer.so.7, libnvinfer_plugin.so.7 がない
     - TensorRT が入っていない。これはオプションなので入れなくてもよい。
 - libcudnn.so.8 がない
-    - CuDNN が入っていない。
-    - TF のページでは CuDNN 8.1.0 と指定されているが、 8.8.0 でも行けそう。CUDA 11.x に対応しているほうを入れること。
+    - cuDNN が入っていない。
+    - TF のページでは cuDNN 8.1.0 と指定されているが、 8.8.0 でも行けそう。CUDA 11.x に対応しているほうを入れること。

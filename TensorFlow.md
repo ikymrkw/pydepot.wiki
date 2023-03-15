@@ -1,7 +1,7 @@
-## GPUを使う
+## NVIDIA の GPU を使う
 - `pip install tensorflow` とする。`print(tf.__version__)` でバージョン確認。
     - 以前は `tensorflow-gpu` というパッケージが分かれていたが、今は `tensorflow` に統一されている
-- [TensorFlowのGPUサポートのページ](https://www.tensorflow.org/install/gpu)を見て CUDA 関係をインストールする
+- [TensorFlowのGPUサポートのページ](https://www.tensorflow.org/install/gpu)を見て NVIDIA のドライバーやライブラリをインストールする
     - 古いCUDAが必要な場合は [CUDA Toolkit Archive](https://developer.nvidia.com/cuda-toolkit-archive) から入手
         - たとえば 2023年3月時点で CUDA の最新版は 12.1 だが、 Tensorflow は 11.2 までしか対応していないので、 12.1 を入れても動かない。ソースコードから自分でビルドすればいけるのかもしれないが……
 - 次のコードでGPUが使える状態になったか確認できる

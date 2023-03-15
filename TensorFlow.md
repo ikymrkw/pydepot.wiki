@@ -12,6 +12,10 @@ device_lib.list_local_devices()
     - `there must be at least one NUMA node, so returning NUMA node zero` が出た場合
     - これをする: https://gist.github.com/zrruziev/b93e1292bf2ee39284f834ec7397ee9f
         - OS側の問題で、 root 権限が必要
-          ```
-          lspci | grep -i nvidia
+          ```shell
+          lspci | grep -i nvidia  # => GPUデバイスのアドレスを確認。たとえば 01:00
+          ls /sys/bus/pci/devices/  # => 0000:01:00.0 が存在することを確認
+          cat /sys/bus/pci/devices/0000\:01\:00.0/numa_node  # => -1 が返されるはず
+          sudo echo 0 | sudo tee -a /sys/bus/pci/devices/0000\:01\:00.0/numa_node
+          cat /sys/bus/pci/devices/0000\:01\:00.0/numa_node  # => 0 が返されるはず
           ```

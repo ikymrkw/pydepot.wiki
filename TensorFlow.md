@@ -1,5 +1,6 @@
 ## GPUを使う
-- ``pip install tensorflow-gpu`` とする。``print(tf.__version__)`` でバージョン確認。
+- `pip install tensorflow` とする。`print(tf.__version__)` でバージョン確認。
+    - 以前は `tensorflow-gpu` というパッケージが分かれていたが、今は `tensorflow` に統一されている
 - [TensorFlowのGPUサポートのページ](https://www.tensorflow.org/install/gpu)を見て CUDA 関係をインストールする
     - 古いCUDAが必要な場合は [CUDA Toolkit Archive](https://developer.nvidia.com/cuda-toolkit-archive) から入手
 - 次のコードでGPUが使える状態になったか確認できる
@@ -7,3 +8,7 @@
 from tensorflow.python.client import device_lib
 device_lib.list_local_devices()
 ```
+- NUMA ノードエラー
+    - `there must be at least one NUMA node, so returning NUMA node zero` が出た場合
+    - これをする: https://gist.github.com/zrruziev/b93e1292bf2ee39284f834ec7397ee9f
+        - OS側の問題で、 root 権限が必要

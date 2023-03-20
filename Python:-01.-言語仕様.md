@@ -752,9 +752,11 @@ try/except/finally が Java の try/catch/finally に相当。
 
 raise が Java の throw に相当、assert は条件付き raise。
 ```python
- raise name
- raise name, data
- raise             # 直近に発生した例外を再度上げる
+raise name
+raise name, data  # Python 2 の仕様。Python 3 では使えない。
+raise exception   # Python 3 の仕様
+raise exception from cause_ex  # Python 3 の仕様
+raise             # 直近に発生した例外を再度上げる
 ```
 
 名前のない except を書いた場合、
@@ -776,6 +778,19 @@ except ... as ... とすることで、例外オブジェクトを指定した�
 ```
 
 ## 例外オブジェクト
+
+Python 3 では、例外は BaseException の（サブクラスの）インスタンスでなければならない。
+`raise` の後に書く式は例外クラス、または例外インスタンスでなければらなない。
+
+プログラマーが自身で raise する例外はおよそ次のようなもの（のサブクラス）だろう
+- Exception
+- TypeError
+- ValueError
+- RuntimeError, NotImplementedError
+
+既存のメソッドをオーバーライドしたり（たとえば dict など）、並列プログラミングをしたりするならもう少し多くの例外が視野に入るだろう。
+
+以下は古い Python 2 の仕様：
 
 例外オブジェクトには文字列例外とクラス例外がある。
 

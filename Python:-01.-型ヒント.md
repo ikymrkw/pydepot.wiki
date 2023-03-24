@@ -45,6 +45,9 @@ tuple[str, ...] # 任意長の tuple
 dict[str, int]  # str -> int の dict
 ```
 
+`list` でも `tuple` でもいいよ、という場合は、（後述するように `Union[list, tuple]` や `list | tuple` と書くこともできるが、）両者の親の型を指定したほうがよい。詳細は省くが、中身を変えずに見るだけであれば、 `Collection` またはその親の `Iterable` が `list`, `tuple`, `dict` の共通の親インタフェースなので、これらを使うとよい（どう使うかに依存する）。`Sequence` は `list` のみの親なので注意。
+
+
 ＃ 以上は Python 3.9 以降の話 (PEP-0585)。Python 3.8 以前では typing モジュールを使う。
 
 ```python

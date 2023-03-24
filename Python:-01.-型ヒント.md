@@ -4,6 +4,8 @@
 プログラマーがコードそのものや doccomment を見て参考にするほか、
 `mypy` などのツールや Visual Studio Code などの IDE が利用して型の不一致チェックや適切な補完を行う。
 
+この解説が詳しい: [2021年度版Pythonの型ヒントの書き方 (for Python 3.9)](https://future-architect.github.io/articles/20201223/)
+
 # 基本
 
 最初に代入する際に、変数名の直後に `: 型` という形式で記載する。

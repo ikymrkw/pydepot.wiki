@@ -69,6 +69,9 @@ a.dtype  # = dtype('int32'); データ型
 
 a.astype(np.float64)  # データ型を変換した配列を返す
 
+if a.dtype == np.int32: pass  # 実際に入っている型は通常 np.int64 や np.float64
+if np.issubdtype(a.dtype, np.integer): pass  # 整数なら何でもいい場合は np.integer と np.issubdtype(.) を使う
+
 a.reshape((6,))  # 新たに1次元に再構成した配列を返す
 a.reshape((3,2)) # 新たに3行2列に再構成した配列を返す
 

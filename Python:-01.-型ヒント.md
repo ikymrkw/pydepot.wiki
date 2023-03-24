@@ -10,7 +10,7 @@
 
 最初に代入する際に、変数名の直後に `: 型` という形式で記載する。
 ```python
-name: str
+name: str = 'Alice'
 age: int = 25
 ```
 

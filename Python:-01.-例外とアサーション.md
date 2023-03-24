@@ -79,7 +79,7 @@ Python 3 では、例外は BaseException の（サブクラスの）インス�
 ```python
  if __debug__:
      if not test式:
-         raise AssertionError, data
+         raise AssertionError(data)
 ```
 ただし、__debug__ は -O フラグがなければ 1 になるビルトイン名。
 

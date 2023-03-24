@@ -1,5 +1,3 @@
-# 例外とアサーション
-
 # 例外
 ## 例外の構文
 try/except/finally が Java の try/catch/finally に相当。
@@ -72,7 +70,7 @@ Python 3 では、例外は BaseException の（サブクラスの）インス�
 
 クラス例外における例外オブジェクトはインスタンスではなくクラスであることに注意。raise instance は raise instance.__class__, instance と同じ。
 
-## アサーション
+# アサーション
 ```python
  assert test式, data
 ```

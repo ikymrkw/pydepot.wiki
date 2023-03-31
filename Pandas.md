@@ -238,3 +238,18 @@ df2.to_hdf('mydata.h5', 'sub')   # 第2引数はkeyで、1つのファイルに�
 df3 = pd.read_hdf('mydata.h5', 'main')
 # complib='blosc' を付けると圧縮される（他のアルゴリズムでもよい）。大きいデータは圧縮したほうが速い。
 ```
+
+## カテゴリー変数
+
+列をカテゴリー変数と見なすには
+```python
+df[colname] = df[colname].astype('category')
+```
+
+`'category'` という型があるわけではないので、カテゴリー型を見たいときは次のようにする。
+```python
+pd.api.types.is_categorical_dtype(df[colname])  # => bool
+
+# カテゴリー型の列だけを見る
+df.select_dtypes(include='category')  # => DataFrame (view)
+```

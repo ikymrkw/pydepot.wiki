@@ -35,7 +35,7 @@ def f(a: Any) -> Any:
 
 型そのものを受け付ける／返す場合は `typing.Type` というジェネリクス（後述）を使う。
 ```python
-from typing import type
+from typing import Type
 
 def get_handler_class(a: str) -> Type[MyClass]:
     ...

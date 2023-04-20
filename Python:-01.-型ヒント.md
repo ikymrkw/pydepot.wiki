@@ -41,7 +41,7 @@ def get_handler_class(a: str) -> Type[MyClass]:
     ...
 ```
 
-## 前方参照
+# 前方参照
 まだ読み込みが完了していない型・クラスを型ヒントに指定するには、型名を文字列リテラルで指定する。
 
 典型的な用途は、自分自身を返したり受け取ったりするクラスのメソッド。
@@ -51,6 +51,7 @@ class TreeNode:
         ...
     def get_parent2(self) -> "TreeNode": # これなら OK
         ...
+```
 
 # コンテナ型（ジェネリクス）
 
@@ -95,4 +96,3 @@ Dict[str, int]  # str -> int の dict
 ```
 
 あるいは `from __future__ import annotations` を書けば 3.9 以降の書き方が使えるようになる。
-```

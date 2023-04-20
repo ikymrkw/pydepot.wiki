@@ -14,7 +14,7 @@ name: str = 'Alice'
 age: int = 25
 ```
 
-関数の場合は `-> 型` という形式で記載する。仮引数にも変数と同様に型ヒントを付けられる。
+関数の仮引数にも変数と同様に付けられる。関数の戻り値は `-> 型` という形式で記載する。
 ```python
 def f() -> str:
     return "dummy"
@@ -40,6 +40,17 @@ from typing import type
 def get_handler_class(a: str) -> Type[MyClass]:
     ...
 ```
+
+## 前方参照
+まだ読み込みが完了していない型・クラスを型ヒントに指定するには、型名を文字列リテラルで指定する。
+
+典型的な用途は、自分自身を返したり受け取ったりするクラスのメソッド。
+```python
+class TreeNode:
+    def get_parent(self) -> TreeNode:    # TreeNode クラスが未完成なのでエラーになる
+        ...
+    def get_parent2(self) -> "TreeNode": # これなら OK
+        ...
 
 # コンテナ型（ジェネリクス）
 
@@ -84,15 +95,4 @@ Dict[str, int]  # str -> int の dict
 ```
 
 あるいは `from __future__ import annotations` を書けば 3.9 以降の書き方が使えるようになる。
-
-# 前方参照
-まだ読み込みが完了していない型・クラスを型ヒントに指定するには、型名を文字列リテラルで指定する。
-
-典型的な用途は、自分自身を返したり受け取ったりするクラスのメソッド。
-```python
-class TreeNode:
-    def get_parent(self) -> TreeNode:    # TreeNode クラスが未完成なのでエラーになる
-        ...
-    def get_parent2(self) -> "TreeNode": # これなら OK
-        ...
 ```

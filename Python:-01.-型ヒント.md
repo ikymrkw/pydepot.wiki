@@ -24,11 +24,20 @@ def g(a: int, b: int = 123) -> int:
 
 型はユーザ定義のクラスでも構わない。
 
+# Any と Type
 任意の型を受け付けたい／受け付けざるを得ない場合は `typing.Any` を指定する。
 ```python
 from typing import Any
 
 def f(a: Any) -> Any:
+    ...
+```
+
+型そのものを受け付ける／返す場合は `typing.Type` というジェネリクス（後述）を使う。
+```python
+from typing import type
+
+def get_handler_class(a: str) -> Type[MyClass]:
     ...
 ```
 

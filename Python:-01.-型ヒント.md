@@ -14,12 +14,14 @@ name: str = 'Alice'
 age: int = 25
 ```
 
-関数の仮引数にも変数と同様に付けられる。関数の戻り値は `-> 型` という形式で記載する。
+関数の仮引数にも変数と同様に付けられる。関数の戻り値は `-> 型` という形式で記載する。戻り値がない場合は `-> None` とする。
 ```python
 def f() -> str:
     return "dummy"
 def g(a: int, b: int = 123) -> int:
     return a + b
+def do_something() -> None:
+    # do ...
 ```
 
 型はユーザ定義のクラスでも構わない。

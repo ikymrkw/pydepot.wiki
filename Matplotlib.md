@@ -16,6 +16,24 @@ plt.colorbar()  # オプション:
 plt.show()
 ```
 
+Subplots のカラーバーを外側に表示
+```python
+import matplotlib.pyplot as plt
+fig, axs = plt.subplots(9, 9)
+for i in range(9*9):
+    ax = axs.flat[i]
+    img = ax.imshow(images[i])
+    ax.axis('off')
+
+# make a global colorbar
+# https://stackoverflow.com/questions/13784201/how-to-have-one-colorbar-for-all-subplots
+fig.subplots_adjust(right=0.8)
+cbar_ax = fig.add_axes([0.85, 0.15, 0.05, 0.7])
+fig.colorbar(img, cax=cbar_ax)  # img はカラーバーの対象となるもの。今回はたまたま最後の画像プロット。
+
+plt.show()
+```
+
 ## FAQ
 ### 非GUI環境で画像ファイルを出力するには
 非X環境のLinux等で matplotlib を実行すると「DISPLAY 環境変数がない」などと怒られるが、

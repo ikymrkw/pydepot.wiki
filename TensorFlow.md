@@ -46,6 +46,8 @@
     - CUDA 11 をインストールしたのに不整合な場合は、CUDA のある場所が LD_LIBRARY_PATH に入っていないだけかもしれない。 Ubuntu で、NVIDIA からの deb を使った場合、/usr/local/cuda*/lib64 あたりにある。
 - libnvinfer.so.7, libnvinfer_plugin.so.7 がない
     - [TensorRT](https://docs.nvidia.com/deeplearning/tensorrt/archives/index.html) が入っていない。これはオプションなので入れなくてもよい。
+    - Tensorflow の GPUサポートのページには「TensorRT 6.0」と書いてあるが、`*.so.7`がないと言われる場合は TensorRT 7.x が必要。
+    - TensorRT 6.x や 7.x の配布物 deb は Ubuntu 1604 や 1804 用のものしかないので、2004 や 2204 には入れられない。 7.2.3 を tar.gz から手動で入れても CUDA 11.1 や 11.2 が前提なので動かない（libnvrtc.so.11.1 を要求してくるが、上記のように CUDA 11.8 には含まれていない）。
 - libcudnn.so.8 がない
     - cuDNN が入っていない。
     - TF のページでは cuDNN 8.1.0 と指定されているが、 8.8.0 でも行けそう。CUDA 11.x に対応しているほうを入れること。

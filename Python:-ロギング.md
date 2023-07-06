@@ -1,4 +1,4 @@
-## logging パッケージ
+## 標準 logging パッケージ
 
 参考: [Logging HOWTO](https://docs.python.org/ja/3/howto/logging.html)
 
@@ -19,7 +19,7 @@ logging.info("Report something")
 logging.error("Failed to load file #%d: %s", file_num, path)
 ```
 
-### やや細かな使い方
+### 基礎的な設定変更
 
 ログのレベルは実際には整数だが、よく使うレベルが次のように定義されている： CRITICAL (50), ERROR (40), WARNING (30), INFO (20), DEBUG (10), NOTSET (0)。これらは `logging.INFO` のように変数として定義されおり、上記の `logging.info()` のように簡易出力メソッドが用意されている。
 
@@ -31,7 +31,9 @@ logging.basicConfig(filename='myapp.log', level=logging.INFO)
 
 basicConfig はログ書き出し前の一度しか有効ではないことに注意。
 
-### ロガー
+もっと細かく設定したいときは下記の Logger オブジェクトを使う。
+
+### Logger
 
 実際には Logger というオブジェクトがログ項目の受け取りと書き出しを担っている（その裏側に LogHandler がいる）。上記の `logging.info()` のような簡易メソッドは root ロガーへの書き出しのショートカットである。
 
@@ -46,7 +48,7 @@ rootLogger.setLevel(logging.WARNING)
 ```python
 import logging
 logger = logging.getLogger('myapp')
-logger.info('yummy!')
+logger.info('Yummy!')
 ```
 
 ## ライブラリ

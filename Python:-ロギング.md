@@ -1,4 +1,6 @@
-logging パッケージが利用できる。参考: [Logging HOWTO](https://docs.python.org/ja/3/howto/logging.html)
+## logging パッケージ
+
+参考: [Logging HOWTO](https://docs.python.org/ja/3/howto/logging.html)
 
 ### 簡単な使い方
 
@@ -46,3 +48,12 @@ import logging
 logger = logging.getLogger('myapp')
 logger.info('yummy!')
 ```
+
+## ライブラリ
+
+この記事で紹介されているもの: https://qiita.com/ko-he-8/items/3247e16881cf9ba45c8a
+- logzero
+- loguru
+- pylogrus
+
+APIを簡単にしたり、カラー出力を可能にしたりするのが主。 pylogrus は他の二つとは少し違い、標準の logging の実現クラスを PyLogrus にすることで、 logging を使うアプリケーションを書き換えずに多機能にできる。 

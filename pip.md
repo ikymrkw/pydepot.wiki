@@ -21,8 +21,13 @@ pip install -U hoge      # パッケージ hoge をアップグレード
 pip list --outdated      # アップグレード可能なパッケージを一覧
 pip install hoge==1.2.3  # 特定のバージョンのパッケージ hoge 1.2.3 をインストール
                          # (アップグレード／ダウングレードしたいなら `-U` をつける)
-pip freeze               # インストール済みパッケージをバージョン情報付きで表示 (しばしば `> requirements.txt` とする)
 pip show hoge            # パッケージ hoge の詳細情報を表示
+```
+----
+
+```
+pip freeze               # インストール済みパッケージをバージョン情報付きで表示 (しばしば `> requirements.txt` とする)
+pip install -r requirements.txt  # ファイルに書かれたバージョンのパッケージ群をまとめてインストールする
 ```
 
 ----

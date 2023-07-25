@@ -20,6 +20,7 @@
 - [[実験ノウハウ]]
 
 ## 開発環境
+- [[pip]]
 - [[Visual Studio Code]]
 - [[Jupyter Notebook]]
 - [[Anaconda]]

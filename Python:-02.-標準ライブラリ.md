@@ -224,40 +224,41 @@ http://docs.python.jp/2.5/lib/deque-objects.html
 ただし、q[1:2]のようなスライスはできない模様。
 
 # 時間
-UNIX時刻（epochからの秒数）を得るには
+
+## time --- 簡易な方法
+POSIXタイムスタンプ（epochからの秒数、ただしタイムゾーンによって異なる）を得るには
 ```python
- import time
+import time
  
- time.time()
- => 1445241301.727  # UTCの秒数（浮動小数点）で実質的にミリ秒までわかる。
- time.ctime()
- => 'Mon Oct 19 16:58:38'   # ローカル時間の文字列
+time.time()
+=> 1445241301.727  # ローカル時間のPOSIXタイムスタンプ（システム依存の浮動小数点）
+time.ctime()
+=> 'Mon Oct 19 16:58:38'   # ローカル時間の文字列
+                           # time.asctime(time.localtime()) と同じ
+                           # ctime() や localtime() はタイムスタンプを与えることもできる
 ```
 
-次の方法でも可能（datetimeはマイクロ秒までわかる）。
+`time` パッケージはローカル時間（とローカルタイムゾーン）しか扱えないので、
+UTC時間が欲しい場合は自分で計算する必要がある。もしくは、下記の `datetime` を使う。
+
+## datetime の取得
+
 ```python
- import calendar
  from datetime import datetime
  
- unixtime = calendar.timegm(datetime.utcnow().timetuple())
- => 1427868082
+ t1 = datetime.now()    # ローカル時間の datetime オブジェクト
+ t2 = datetime.now(tz)  # 指定タイムゾーン時間の datetime オブジェクト
+ t2 = datetime.utcnow() # UTC時間の datetime オブジェクト
+
+ t1.timestamp()  # datetimeオブジェクトからPOSIXタイムスタンプへ
+ 
+ # 既知のタイムスタンプから datetime オブジェクトを得る（timestampはローカル時間として扱われる）
+ datetime.fromtimestamp(timestamp)
+ datetime.fromtimestamp(timestamp, tz)
+ datetime.utcfromtimestamp(timestamp)
 ```
 
-逆にUNIX時刻からdatetimeを得るには、datetime.utcfromtimestamp(int) を使う。
-```python
- from datetime import datetime
- datetime.utcfromtimestamp(142786082)
- => datetime.datetime(2015, 4, 1, 6, 1, 22)
-```
-
-UTC時間のままでは to_str や print してもUTCの時間が表示される。タイムゾーンを変える必要がある。
-```python
- import pytz
- from datetime import datetime
- d = datetime.utcnow()
- pytz.utc.localize(d).astimezone(pytz.timezone('Asia/Tokyo'))
- => datetime.datetime(2015, 7, 10 19, 10 20, 740000, tzinfo=<DstTzInfo 'Asia/Tokyo' JST+9:00:00 STD>)
-```
+## その他の操作
 
 差分を取るには、time.time()を引き算してもよいが、datetimeなら差分オブジェクトになる。
 ```python

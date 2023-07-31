@@ -267,7 +267,7 @@ from datetime import datetime, timezone
 ts = ...  # ある時点で記録されたUTCでのPOSIXタイムスタンプだとする
 # たとえば ts = datetime.utcnow().timestamp() で得られる（現在時刻なら）
 
-t = datetime.fromtimestamp(ts)       # ロンドンでの u の時刻 (TZ情報なし)
+t = datetime.fromtimestamp(ts)       # ロンドンでの ts の時刻 (TZ情報なし)
 t = t.replace(tzinfo=timezone.utc)  # 正しいTZ情報にした時刻
 t = t.astimezone()                  # ローカルTZでの時刻
 ```
@@ -275,7 +275,7 @@ t = t.astimezone()                  # ローカルTZでの時刻
 最後の `astimezone(target_tz)` に目的のタイムゾーンを指定すれば、ローカル以外の時刻にもできる。
 
 元々の `ts` が UTC でなくあるタイムゾーン `source_tz` でのタイムスタンプだったのであれば、
-`fromtimestamp(ts, source_tz)` とすればよい。
+`fromtimestamp` と `replace` に `source_tz` を指定すればよい（たぶん？）。
 
 で、そもそもそれらのタイムゾーンを得る方法：
 ```python

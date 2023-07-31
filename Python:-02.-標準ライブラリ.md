@@ -263,9 +263,9 @@ UTC時間が欲しい場合は自分で計算する必要がある。もしく�
 差分を取るには、time.time()を引き算してもよいが、datetimeなら差分オブジェクトになる。
 ```python
  from datetime import datetime
- x = datetime.utcnow()  # now()でもよい
+ x = datetime.utcnow()
  ...
- y = datetime.utcnow()
+ y = datetime.utcnow()  # 差だけを見るなら x, y ともに now() でも構わない
  d = y - x   # d は timedelta オブジェクト(日, 秒, マイクロ秒のみ保存されている)
  d.days            # 日部分
  d.seconds         # 秒部分

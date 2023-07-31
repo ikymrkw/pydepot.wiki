@@ -244,19 +244,53 @@ UTC時間が欲しい場合は自分で計算する必要がある。もしく�
 ## datetime の取得
 
 ```python
- from datetime import datetime
- 
- t1 = datetime.now()    # ローカル時間の datetime オブジェクト
- t2 = datetime.now(tz)  # 指定タイムゾーン時間の datetime オブジェクト
- t2 = datetime.utcnow() # UTC時間の datetime オブジェクト
+from datetime import datetime
 
- t1.timestamp()  # datetimeオブジェクトからPOSIXタイムスタンプへ
+t1 = datetime.now()    # ローカル時間での現在時刻の datetime オブジェクト
+t2 = datetime.now(tz)  # 指定タイムゾーンでの現在時刻の datetime オブジェクト
+t3 = datetime.utcnow() # UTCでの現在時刻の datetime オブジェクト
+
+t1.timestamp()  # datetimeオブジェクトからPOSIXタイムスタンプへ
  
- # 既知のタイムスタンプから datetime オブジェクトを得る（timestampはローカル時間として扱われる）
- datetime.fromtimestamp(timestamp)
- datetime.fromtimestamp(timestamp, tz)
- datetime.utcfromtimestamp(timestamp)
+# 既知のタイムスタンプから datetime オブジェクトを得る（timestampはローカル時刻として扱われる）
+datetime.fromtimestamp(timestamp)
+datetime.fromtimestamp(timestamp, tz)  # ローカル時刻 timestamp が tz では何時かを示す
+datetime.utcfromtimestamp(timestamp)   # ローカル時刻 timestamp が UTCでは何時かを示す
 ```
+
+上記の操作はいずれもローカル時刻タイムスタンプからの生成だが、他のタイムゾーンのタイムスタンプからの変換にはもう一工夫必要。
+
+まずUTCでのPOSIXタイムスタンプをローカル時刻にするには、次のようにする。
+```python
+from datetime import datetime, timezone
+
+ts = ...  # ある時点で記録されたUTCでのPOSIXタイムスタンプだとする
+# たとえば ts = datetime.utcnow().timestamp() で得られる（現在時刻なら）
+
+t = datetime.fromtimestamp(ts)       # ロンドンでの u の時刻 (TZ情報なし)
+t = t.replace(tzinfo=timezone.utc)  # 正しいTZ情報にした時刻
+t = t.astimezone()                  # ローカルTZでの時刻
+```
+
+最後の `astimezone(target_tz)` に目的のタイムゾーンを指定すれば、ローカル以外の時刻にもできる。
+
+元々の `ts` が UTC でなくあるタイムゾーン `source_tz` でのタイムスタンプだったのであれば、
+`fromtimestamp(ts, source_tz)` とすればよい。
+
+で、そもそもそれらのタイムゾーンを得る方法：
+```python
+from datetime import datetime, timezone, timedelta
+
+# A. UTCのタイムゾーン
+tz_utc = timezone.utc 
+# B. ローカルのタイムゾーン（システムに依存する）
+tz_local = datetime.now(timezone.utc).astimezone().tzinfo  # astimezone() はローカル時刻に変換する
+# C. 数値指定のタイムゾーン
+tz_there = timezone(timedelta(hours=-9))
+# D. 名前指定のタイムゾーン
+# Python標準では名前は未対応。外部パッケージ pytz を使うのが一般的
+```
+
 
 ## その他の操作
 

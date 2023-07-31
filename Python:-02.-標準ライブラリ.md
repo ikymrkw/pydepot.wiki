@@ -252,32 +252,23 @@ t3 = datetime.utcnow() # UTCでの現在時刻の datetime オブジェクト
 
 t1.timestamp()  # datetimeオブジェクトからPOSIXタイムスタンプへ
  
-# 既知のタイムスタンプから datetime オブジェクトを得る（timestampはローカル時刻として扱われる）
-datetime.fromtimestamp(timestamp)
-datetime.fromtimestamp(timestamp, tz)  # ローカル時刻 timestamp が tz では何時かを示す
-datetime.utcfromtimestamp(timestamp)   # ローカル時刻 timestamp が UTCでは何時かを示す
+# ローカル時刻のタイムスタンプから datetime オブジェクトを得る
+datetime.fromtimestamp(timestamp)      # (1) ローカル時刻 timestamp がローカルTZでは何時か
+datetime.fromtimestamp(timestamp, tz)  # (2) ローカル時刻 timestamp が tz では何時かを示す
+datetime.utcfromtimestamp(timestamp)   # (3) ローカル時刻 timestamp が UTCでは何時かを示す
+# 注: (1)と(3)はタイムゾーン情報のない datetime オブジェクトを返すことに注意
+
+# UTC時刻のタイムスタンプから UTC での datetime オブジェクトを得る
+from datetime import timezone
+datetime.fromtimestamp(utc_timestamp).replace(tzinfo=timezone.utc)
+
+# さらに
+# .astimezone() をすればローカルTZでの時刻に、
+# .astimezone(tz) とすれば目的のTZでの時刻に、
+# それぞれ変換できる。
 ```
 
-上記の操作はいずれもローカル時刻タイムスタンプからの生成だが、他のタイムゾーンのタイムスタンプからの変換にはもう一工夫必要。
-
-まずUTCでのPOSIXタイムスタンプをローカル時刻にするには、次のようにする。
-```python
-from datetime import datetime, timezone
-
-ts = ...  # ある時点で記録されたUTCでのPOSIXタイムスタンプだとする
-# たとえば ts = datetime.utcnow().timestamp() で得られる（現在時刻なら）
-
-t = datetime.fromtimestamp(ts)       # ロンドンでの ts の時刻 (TZ情報なし)
-t = t.replace(tzinfo=timezone.utc)  # 正しいTZ情報にした時刻
-t = t.astimezone()                  # ローカルTZでの時刻
-```
-
-最後の `astimezone(target_tz)` に目的のタイムゾーンを指定すれば、ローカル以外の時刻にもできる。
-
-元々の `ts` が UTC でなくあるタイムゾーン `source_tz` でのタイムスタンプだったのであれば、
-`fromtimestamp` と `replace` に `source_tz` を指定すればよい（たぶん？）。
-
-で、そもそもそれらのタイムゾーンを得る方法：
+タイムゾーンを得る方法：
 ```python
 from datetime import datetime, timezone, timedelta
 

@@ -16,7 +16,7 @@
 - [[Pandas]]
 - [[Scikit-Learn]]
 - [[Matplotlib]]
-- [[TensorFlow]]
+- [[TensorFlow]] / [[Keras]]
 - [[実験ノウハウ]]
 
 ## 開発環境
@@ -25,3 +25,4 @@
 - [[Jupyter Notebook]]
 - [[Anaconda]]
 - [[Poetry]]
+- [[Emacs Python mode]]

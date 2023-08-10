@@ -4,6 +4,7 @@
     - [[Python: 01. 例外とアサーション]]
     - [[Python: 01. 型ヒント]]
 - [[Python: 02. 標準ライブラリ]]
+    - [[Python: 02. argparse]]
 - [[Python: 単体テスト]]
 - [[Python: ロギング]]
 - [[Python: 非標準ライブラリ]]

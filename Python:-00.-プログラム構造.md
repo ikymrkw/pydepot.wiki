@@ -101,9 +101,10 @@ func()
 
 すでにパッケージ内にあるモジュール (abc.py) で兄弟モジュールや親子パッケージ内のモジュールをインポートする場合、完全なパッケージ名を書くほかに、`from` 節に `.` か `..` を使える。
 ```python
-from . import efg  # 兄弟モジュール
-from .. import hij  # 親パッケージのモジュール
-from ..klm import nop  # 兄弟パッケージのモジュール
+from . import mod1  # 兄弟モジュール mod1
+from .. import mod2  # 親パッケージのモジュール mod2
+from .mod1 import xyz  # 兄弟モジュール efg のメンバー
+from ..pkg3 import mod3  # 兄弟パッケージのモジュール
 ```
 
 ### `__init__.py`

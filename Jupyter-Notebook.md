@@ -36,17 +36,20 @@ HTML("""<a href='http://www.example.com/'>Link</a>""")
 
 ## 設定、外部
 ### Notebook の起動ディレクトリを変更する
-``jupyter notebook --
 
 起動時のディレクトリを変更するには、まず
-    jupyter notebook --generate-config
+```shell
+jupyter notebook --generate-config
+```
 すると、$HOME/.jupyter/jupyter_notebook_config.py が生成されるので、エディタなどで編集し
-    c.NotebookApp.notebook_dir = '/path/to/folder/'
+```
+c.NotebookApp.notebook_dir = '/path/to/folder/'
+```
 を有効にする。
 
-設定ファイルは Python コードで、上記の値は文字列リテラルなので、Windows でも ``\`` は使わないほうがよい。``/`` で代用可能。
+設定ファイルは Python コードで、上記の値は文字列リテラルなので、Windows でも `\` は使わないほうがよい。`/` で代用可能。
 
-Windows に Anaconda でインストールした場合、 スタートメニューなどのショートカットは引数に $USERPROFILE (?) が
+Windows に Anaconda でインストールした場合、 スタートメニューなどのショートカットは引数に `$USERPROFILE` (?) が
 付けてある。するとこのディレクトリで開いてしまうので、引数を消すなどの対応が必要。
 
 ### ブラウザ制御
@@ -65,7 +68,7 @@ c.NotebookApp.browser = 'chrome'
 
 コマンドライン引数なら `--ip=0.0.0.0`、設定ファイル (jupyter_notebook_config.py) なら `c.NotebookApp.ip = 0.0.0.0` とする。
 
-なお、大抵は `--no-browser` を付けたほうがうれしいだろう。
+なお、大抵は `--no-browser` を付けたほうがうれしいだろう（ブラウザを自動で起動しない）。
 
 ### Jupyter プロセスを立ち上げずに Notebook (.ipynbファイル) を閲覧する
 次のような方法がある。

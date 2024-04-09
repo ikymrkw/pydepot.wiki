@@ -1,13 +1,15 @@
 - Jupyter Documentation: https://jupyter.readthedocs.io/en/latest/
 
 ## IPython の機能とマジックコマンド
-```式``` とすると式の結果が表示される。表示されるのは結果オブジェクトをreprしたもの。
+`式` とすると式の結果が表示される。表示されるのは結果オブジェクトをreprしたもの。
 
-``obj?`` とするとオブジェクトの情報が表示される。
+`obj?` とするとオブジェクトの情報が表示される。
 
-``obj??`` とするともっと詳細な情報が表示される。
+`obj??` とするともっと詳細な情報が表示される。
 
-``!cmd`` とするとシステム上でコマンドを実行できる。
+`!cmd` とするとシステム上でコマンドを実行できる。
+
+`%command` とするとマジックコマンドとして解釈される。マジックコマンドの一覧や仕様は [IPythonのページ](https://ipython.readthedocs.io/en/stable/interactive/magics.html) に書いてある（IPythonが提供する機能）。
 
 ### matplotlib
 ``%matplotlib inline`` と書くと、プロット画像が画面に表示される。

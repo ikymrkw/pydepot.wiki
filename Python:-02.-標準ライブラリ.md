@@ -1,11 +1,11 @@
-# 実行環境 (sys)
+## 実行環境 (sys)
 ```python
 sys.stdin  # 標準入力ストリーム
 sys.stdout  # 標準出力ストリーム
 sys.stderr  # 標準エラー出力ストリーム
 ```
 
-## コマンドライン引数
+### コマンドライン引数
 ```python
  import sys
  argvs = sys.argv  # 引数リスト
@@ -30,7 +30,7 @@ argparseモジュールを使うともっといろいろできる。
  lines = read_lines(args.infile)
 ```
 
-## 終了
+### 終了
 ```python
  sys.exit(exitcode)
 ```
@@ -50,7 +50,7 @@ argparseモジュールを使うともっといろいろできる。
      time.sleep(1)
 ```
 
-# サブプロセス
+## サブプロセス
 コマンドの実行結果（標準出力、エラー出力）を受け取る。
 ```python
  import subprocess
@@ -65,8 +65,8 @@ p.communicate() はサブプロセスが終了するまで待機する。
 p.communicate() 時の標準入力・出力・エラー出力はデフォルトでは Python のプロセスのものが使われる。
 したがって、出力は python を実行したシェルに出力されたりする。出力したくない場合は、上記のように PIPE に接続する。入力も同様で、PIPE につなげば communicate(input) の引数が入力に使われる（文字列型？）
 
-# ファイル操作
-## ビルトイン
+## ファイル操作
+### ビルトイン
 
 ```python
  f = open('foo.txt', 'r')
@@ -81,7 +81,7 @@ p.communicate() 時の標準入力・出力・エラー出力はデフォルト�
  for line in sys.stdin: ...  # 標準入力の場合
 ```
 
-## ioモジュール
+### ioモジュール
 ```python
  import io
  f = io.StringIO(text)
@@ -91,7 +91,7 @@ p.communicate() 時の標準入力・出力・エラー出力はデフォルト�
  lines = text.splitlines()
 ```
 
-## osモジュール
+### osモジュール
 https://docs.python.org/ja/3/library/os.html
 ```python
  chdir('path')
@@ -110,8 +110,8 @@ https://docs.python.org/ja/3/library/os.html
  os.path.isdir('path')
 ```
 
-# 文字・文字列・コンソール出力
-## オブジェクトの文字列化一般
+## 文字・文字列・コンソール出力
+### オブジェクトの文字列化一般
 ```python
 s = str(obj)
 ```
@@ -121,26 +121,26 @@ s = str(obj)
 
 一方、`repr()` という関数もあり、`__repr__()` メソッドに対応している。こちらは `eval()` で元に戻せる文字列が期待されている。
 
-## フォーマッティング
-### print
+### フォーマッティング
+#### print
 ```python
 print(*objects, sep=' ', end='\n', file=sys.stdout, flush=False)
 ```
 
-### Pretty Print (pprint)
+#### Pretty Print (pprint)
 ```python
 import pprint
 pprint.pprint(obj)
 s = pprint.pformat(obj)
 ```
 
-### フォーマット済み文字列リテラル
+#### フォーマット済み文字列リテラル
 ```python
 s = f"Results of the {year} {event}"
 ```
 中括弧内には式を書ける。
 
-### str.format() メソッド
+#### str.format() メソッド
 ```python
 s = "Results of the {} {}".format(year, event)
 ```
@@ -160,7 +160,7 @@ s = "This {food} is {adjective}".format(food='soup', adjective='hot')
 s = "{1:2d} {0:3d} {2:.4f}".format(id, count, probability)
 ```
 
-## 文字符号化
+### 文字符号化
 文字列からの変換でよければ str.encode() メソッドでできる。
 ```python
  'ABC'.encode('utf-8')   # = b'ABC'  # デフォルトは 'utf-8'
@@ -181,7 +181,7 @@ s = "{1:2d} {0:3d} {2:.4f}".format(id, count, probability)
 
 なお、Python 3 では文字列（文字ストリーム）とバイト列（バイトストリーム）は厳密に区別されるようになったため、文字ストリームを返す sys.stdin をデコードすることはできない。sys.stdin.detach() とするとバイトストリームを得られるので、こちらを使うと良い。
 
-## Base64 と uuencode
+### Base64 と uuencode
 ```python
  'abc'.encode('base64')
  'abc'.encode('uu')
@@ -200,13 +200,13 @@ re パッケージを使う。[https://docs.python.org/3/library/re.html#module-
  re.split(',', 'abc,def,ghe')  # = ('abc', 'def', 'ghi')
 ```
 
-# copy
+## copy
 ```python
  copy.copy(obj)      shallow copy
  copy.deepcopy(obj)  deep copy
 ```
 
-# 双方向キュー (deque)
+## 双方向キュー (deque)
 http://docs.python.jp/2.5/lib/deque-objects.html
 
 ```python
@@ -223,9 +223,9 @@ http://docs.python.jp/2.5/lib/deque-objects.html
 
 ただし、q[1:2]のようなスライスはできない模様。
 
-# 時間
+## 時間
 
-## time --- 簡易な方法
+### time --- 簡易な方法
 POSIXタイムスタンプ（epochからの秒数、ただしタイムゾーンによって異なる）を得るには
 ```python
 import time
@@ -241,14 +241,14 @@ time.ctime()
 `time` パッケージはローカル時間（とローカルタイムゾーン）しか扱えないので、
 UTC時間が欲しい場合は自分で計算する必要がある。もしくは、下記の `datetime` を使う。
 
-## datetime の取得
+### datetime の取得
 
 ```python
 from datetime import datetime
 
-t1 = datetime.now()    # ローカル時間での現在時刻の datetime オブジェクト
-t2 = datetime.now(tz)  # 指定タイムゾーンでの現在時刻の datetime オブジェクト
-t3 = datetime.utcnow() # UTCでの現在時刻の datetime オブジェクト
+t1 = datetime.now()    # ローカル時間での現在時刻の datetime オブジェクト（tz情報なし）
+t2 = datetime.now(tz)  # 指定タイムゾーンでの現在時刻の datetime オブジェクト（指定したtz情報あり）
+t3 = datetime.utcnow() # UTCでの現在時刻の datetime オブジェクト（tz情報なし）
 
 t1.timestamp()  # datetimeオブジェクトからPOSIXタイムスタンプへ
  
@@ -275,15 +275,25 @@ from datetime import datetime, timezone, timedelta
 # A. UTCのタイムゾーン
 tz_utc = timezone.utc 
 # B. ローカルのタイムゾーン（システムに依存する）
-tz_local = datetime.now(timezone.utc).astimezone().tzinfo  # astimezone() はローカル時刻に変換する
+tz_local = datetime.now().astimezone().tzinfo  # astimezone() はローカル時刻とみなしてTZ情報を付ける
 # C. 数値指定のタイムゾーン
 tz_there = timezone(timedelta(hours=-9))
 # D. 名前指定のタイムゾーン
 # Python標準では名前は未対応。外部パッケージ pytz を使うのが一般的
 ```
 
+文字列化：
+```python
+from datetime import datetime, timezone
 
-## その他の操作
+# こだわりがなければ ISO format がわかりやすい。タイムゾーンには注意。
+dt1 = datetime.now()
+print(dt1.isoformat())  # => '2024-05-30T11:22:33.234567'  # 暗黙的にローカルTZ
+dt2 = dt1.astimezone()  # 引数なしはローカルTZ情報を付ける
+print(dt2.isoformat())  # => '2024-05-30T11:22:33.234567+09:00'  # 明示的にローカルTZ
+```
+
+### その他の操作
 
 差分を取るには、time.time()を引き算してもよいが、datetimeなら差分オブジェクトになる。
 ```python
@@ -304,7 +314,7 @@ sleep するには
  time.sleep(1.5) # 単位は秒
 ```
 
-# マルチスレッド (threading)
+## マルチスレッド (threading)
 
 ```python
  import threading
@@ -328,7 +338,7 @@ Eventなどを使って適切に処理すべき。
  ev.clear()
 ```
 
-# 乱数
+## 乱数
 random モジュールに含まれる。
 ```python
  randint(a, b)       # a <= x <= b のランダムな整数 x を返す
@@ -343,8 +353,8 @@ random モジュールに含まれる。
 
 ただし、これらは暗号学的安全ではない。必要なら PyCrypto モジュールの Crypto.Random を使う（後述）。
 
-# 各種データの入出力
-## シリアライゼーション (Pickle)
+## 各種データの入出力
+### シリアライゼーション (Pickle)
 Pickle はシリアライゼーションのためのモジュール。
 ```python
  obj = range(100)
@@ -359,7 +369,7 @@ Pickle はシリアライゼーションのためのモジュール。
  input.close()
 ```
 
-## CSV
+### CSV
 読み込み
 ```python
  import csv
@@ -368,7 +378,7 @@ Pickle はシリアライゼーションのためのモジュール。
      print row  # row は文字列のリスト
 ```
 
-## XML
+### XML
 xml.etree.ElementTree を使う。[http://docs.python.jp/2/library/xml.etree.elementtree.html]
 
 ```python
@@ -383,7 +393,7 @@ root.find('.//customer')  # XPathサブセットで要素を指定
 自分のマシンに入っていたETでは未対応だった。この場合、"{namespaceuri}tagname" というように
 中括弧で囲って名前空間URIを書くしかないらしい。
 
-## JSON
+### JSON
 ```python
  import json
  
@@ -396,14 +406,14 @@ root.find('.//customer')  # XPathサブセットで要素を指定
  data = json.loads(jsontext)
 ```
 
-# バイトデータ
-## メッセージダイジェスト (hashlib)
+## バイトデータ
+### メッセージダイジェスト (hashlib)
 ```python
  import hashlib
  hashlib.md5('abc').hexdigest()  # 16進文字列を返す。他に sha1(), sha256() など。
 ```
 
-## バイト列 (bytes, bytearray)
+### バイト列 (bytes, bytearray)
 Python 2 では文字列型がバイトの列なので、バイト列を文字列型として扱うこともできるが、その要素は文字(要素数1の文字列)なので整数としての扱いが少々不便（chrやordを入れないといけない）。
 
 bytes と bytearray は 0～255 の int の配列として使える。ほぼ文字列型と同様のメソッドが利用可能。
@@ -429,7 +439,7 @@ bytes と bytearray は 0～255 の int の配列として使える。ほぼ文�
  str(bb)                             # バイト文字列
 ```
 
-# Enum
+## Enum
 ```python
 from enum import Enum
 
